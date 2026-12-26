@@ -4,157 +4,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mission to Heaven | Sabbath School</title>
+<title>Mission to Heaven</title>
+
 <style>
-:root {
+:root{
   --gold:#e8c77a;
   --navy:#050b1b;
-  --panel:rgba(12,24,48,.82);
-  --muted:#9aabc5;
+  --panel:#101d35;
+  --muted:#a8b6cc;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
+  background:#030817;
   color:#f5f7ff;
-  background:#030714;
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:Arial,sans-serif;
 }
 header{
-  padding:25px 7%;
+  padding:22px 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #26334b;
-  background:rgba(4,10,25,.9);
+  background:#071126;
+  border-bottom:1px solid #263753;
 }
-.brand{font-size:13px;letter-spacing:4px;color:var(--gold)}
-header span{font-size:12px;color:var(--muted)}
-main{max-width:1250px;margin:auto;padding:35px 22px}
+.brand{color:var(--gold);letter-spacing:4px;font-size:13px}
+header small{color:var(--muted);letter-spacing:2px}
+main{max-width:1200px;margin:auto;padding:35px 20px}
+.intro{text-align:center}
 h1{
   font-family:Georgia,serif;
-  font-size:clamp(36px,6vw,66px);
-  font-weight:400;
-  text-align:center;
+  font-weight:normal;
+  font-size:clamp(38px,6vw,66px);
   margin:15px 0;
-  letter-spacing:2px;
 }
-.subtitle{text-align:center;color:#aab8d0;letter-spacing:3px;font-size:11px}
+.subtitle{color:#aebdd3;letter-spacing:3px;font-size:11px}
+button{
+  cursor:pointer;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#111a2d;
+  border-radius:5px;
+  padding:13px 20px;
+  font-weight:bold;
+}
+button.secondary{
+  background:transparent;
+  color:var(--gold);
+}
 .hero{
+  height:520px;
   position:relative;
-  min-height:560px;
   overflow:hidden;
   border:1px solid #263753;
   border-radius:18px;
-  background:radial-gradient(ellipse at 50% 65%,#152b53 0%,#09152f 38%,#030817 75%);
   margin-top:30px;
+  background:
+    radial-gradient(ellipse at 50% 60%,#183968,#09152d 50%,#020714 85%);
 }
 .stars{
   position:absolute;inset:0;
   background-image:
-    radial-gradient(1px 1px at 10% 15%,white 99%,transparent),
-    radial-gradient(2px 2px at 25% 38%,#b9d8ff 99%,transparent),
-    radial-gradient(1px 1px at 70% 20%,white 99%,transparent),
-    radial-gradient(1px 1px at 85% 60%,white 99%,transparent),
-    radial-gradient(2px 2px at 55% 10%,#d9e8ff 99%,transparent),
-    radial-gradient(1px 1px at 40% 75%,white 99%,transparent),
-    radial-gradient(1px 1px at 93% 30%,white 99%,transparent);
-  background-size:300px 250px;
-  opacity:.8;
+    radial-gradient(2px 2px at 15% 20%,white 99%,transparent),
+    radial-gradient(1px 1px at 40% 35%,white 99%,transparent),
+    radial-gradient(2px 2px at 75% 15%,#b9d8ff 99%,transparent),
+    radial-gradient(1px 1px at 90% 65%,white 99%,transparent),
+    radial-gradient(1px 1px at 60% 80%,white 99%,transparent);
+  background-size:240px 210px;
 }
 .earth{
   position:absolute;
-  width:min(76vw,650px);
-  height:min(76vw,650px);
-  min-width:340px;
-  min-height:340px;
-  left:50%;top:54%;
+  width:min(68vw,570px);
+  height:min(68vw,570px);
+  min-width:320px;
+  min-height:320px;
+  left:50%;top:57%;
   transform:translate(-50%,-50%);
   border-radius:50%;
-  overflow:hidden;
   background:
-    radial-gradient(ellipse at 35% 32%,rgba(255,255,255,.45),transparent 12%),
-    radial-gradient(ellipse at 35% 40%,#4e9bc5 0%,#17618f 30%,#08294f 65%,#020d27 100%);
+    radial-gradient(ellipse at 30% 35%,#8cb8c9 0%,transparent 13%),
+    radial-gradient(ellipse at 40% 40%,#5e956b 0 8%,transparent 9%),
+    radial-gradient(ellipse at 60% 50%,#6b9b65 0 12%,transparent 13%),
+    radial-gradient(circle at 35% 35%,#5b9fca,#14558a 55%,#020b25 85%);
   box-shadow:
-    0 0 25px #5bb8ff,
-    0 0 75px rgba(40,145,255,.55),
-    inset -45px -25px 75px #01091e,
-    inset 12px 8px 30px rgba(255,255,255,.3);
-}
-.earth:before{
-  content:"";
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse at 28% 34%,#779c65 0 5%,transparent 6%),
-    radial-gradient(ellipse at 39% 44%,#7eaa72 0 8%,transparent 9%),
-    radial-gradient(ellipse at 58% 35%,#719b65 0 7%,transparent 8%),
-    radial-gradient(ellipse at 67% 55%,#85a96e 0 9%,transparent 10%),
-    radial-gradient(ellipse at 45% 68%,#638d61 0 6%,transparent 7%),
-    radial-gradient(ellipse at 75% 28%,#668d60 0 5%,transparent 6%);
-  filter:blur(8px);
-  opacity:.85;
+    0 0 35px #4eaeff,
+    0 0 100px #1764b5,
+    inset -45px -25px 65px #010817;
 }
 .earth:after{
   content:"";
-  position:absolute;inset:0;
-  border-radius:50%;
-  background:linear-gradient(110deg,transparent 35%,rgba(0,0,0,.65) 90%);
+  position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(110deg,transparent 40%,rgba(0,0,0,.7));
 }
-.atmosphere{
-  position:absolute;
-  width:min(82vw,700px);
-  height:min(82vw,700px);
-  min-width:365px;min-height:365px;
-  left:50%;top:54%;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  border:2px solid rgba(94,185,255,.3);
-  box-shadow:0 0 35px rgba(59,164,255,.4);
-}
-.orbit{
-  position:absolute;
-  width:90%;height:65%;
-  left:5%;top:21%;
-  border:1px solid rgba(232,199,122,.45);
-  border-radius:50%;
-  transform:rotate(-18deg);
-  box-shadow:0 0 15px rgba(232,199,122,.12);
-}
-.ship{
-  position:absolute;
-  z-index:5;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  transform:translate(-50%,-50%);
-  transition:left 1.3s ease,top 1.3s ease;
-}
-.ship-icon{
-  width:35px;height:35px;
-  border-radius:50%;
-  display:grid;place-items:center;
-  background:#111f3b;
-  border:2px solid var(--ship-color);
-  box-shadow:0 0 18px var(--ship-color);
-}
-.ship-icon svg{width:20px;height:20px;fill:var(--ship-color)}
-.ship-label{
-  font-size:10px;
-  letter-spacing:1px;
-  white-space:nowrap;
-  padding:5px 8px;
-  background:rgba(3,8,20,.85);
-  border:1px solid var(--ship-color);
-  border-radius:4px;
-}
-.hero-caption{
-  position:absolute;
-  bottom:22px;left:0;right:0;
-  text-align:center;
-  z-index:6;
-  color:#c7d3e8;
-  font-size:11px;
-  letter-spacing:3px;
+.hero-title{
+  position:absolute;bottom:20px;width:100%;
+  text-align:center;letter-spacing:4px;
+  color:#d6e4f5;font-size:11px;
 }
 .section-title{
   color:var(--gold);
@@ -162,114 +107,195 @@ h1{
   font-size:12px;
   margin:38px 0 16px;
 }
-.stats{
+.stats,.groups{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:12px;
+  gap:13px;
 }
-.stat,.group-card,.host{
+.stat,.group-card,.host,.journey{
   background:var(--panel);
-  border:1px solid #263753;
+  border:1px solid #293b58;
   border-radius:12px;
   padding:20px;
 }
-.stat small{color:var(--muted);letter-spacing:2px;font-size:10px}
-.stat strong{display:block;font-size:26px;margin-top:10px;color:var(--gold)}
-.groups{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
+.stat small,.muted{color:var(--muted);font-size:11px}
+.stat strong{
+  display:block;color:var(--gold);
+  font-size:25px;margin-top:10px;
 }
+.groups{grid-template-columns:repeat(2,1fr)}
 .group-card{position:relative;overflow:hidden}
-.group-top{display:flex;justify-content:space-between;gap:10px}
-.group-name{font-size:17px;font-family:Georgia,serif}
-.group-status{font-size:10px;color:var(--muted);letter-spacing:1px}
-.group-amount{font-size:25px;margin:20px 0 5px}
-.group-target{font-size:11px;color:var(--muted)}
+.group-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;
+  width:4px;background:var(--c);
+}
+.group-name{font-family:Georgia,serif;font-size:18px}
+.amount{font-size:25px;margin:18px 0 5px}
 .progress{
-  height:7px;background:#202d46;border-radius:20px;overflow:hidden;margin-top:15px
+  height:7px;background:#29364d;border-radius:10px;
+  overflow:hidden;margin-top:14px;
 }
-.progress div{height:100%;border-radius:20px;transition:width .5s}
-.group-card .color-line{
-  position:absolute;left:0;top:0;bottom:0;width:3px
+.progress div{height:100%;transition:width 1s}
+.status{color:var(--muted);font-size:10px;letter-spacing:1px}
+.see-map{
+  display:block;margin:25px auto;
+  padding:16px 35px;font-size:13px;letter-spacing:2px;
 }
-.host{margin-top:30px}
-.host h2{font-family:Georgia,serif;font-weight:400}
-.host-note{color:var(--muted);font-size:12px;line-height:1.6}
+.host{margin-top:35px}
+.host h2{font-family:Georgia,serif;font-weight:normal}
 .host-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-  margin-top:20px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
 }
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:11px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+label{font-size:11px;color:var(--muted)}
 input{
-  width:100%;padding:12px;
-  color:white;background:#071127;
-  border:1px solid #344563;border-radius:6px;
-  font-size:14px;
+  background:#071126;color:white;
+  border:1px solid #354766;border-radius:5px;
+  padding:12px;width:100%;
 }
 .group-input{
-  border:1px solid #293a56;
-  padding:14px;border-radius:8px;
-  margin-top:12px;
+  padding:15px;border:1px solid #293b58;
+  border-radius:8px;margin-top:13px;
 }
-.group-input h3{font-size:13px;margin:0 0 12px}
-.group-input .field{margin-top:10px}
-.check{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.check{
+  display:flex;align-items:center;gap:8px;margin-top:12px;
+}
 .check input{width:auto}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-button{
-  padding:12px 18px;
-  border:1px solid var(--gold);
-  border-radius:5px;
-  background:var(--gold);
-  color:#10182b;
-  font-weight:bold;
-  cursor:pointer;
+#saveMessage{font-size:11px;color:#a8b6cc;margin-top:15px}
+
+/* JOURNEY MAP */
+#mapScreen{
+  display:none;position:fixed;inset:0;z-index:100;
+  overflow:auto;background:#030817;
+  padding:20px;
 }
-button.secondary{background:transparent;color:var(--gold)}
-footer{
-  text-align:center;padding:40px 15px;
-  color:#8190a8;font-size:10px;letter-spacing:2px;
+.map-header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+  max-width:1100px;margin:0 auto 25px;
 }
+.map-header h2{
+  font-family:Georgia,serif;font-weight:normal;
+}
+.map-wrap{
+  max-width:1100px;margin:auto;
+  background:radial-gradient(ellipse at center,#15294a,#030817 75%);
+  border:1px solid #263753;border-radius:15px;
+  padding:15px;overflow:hidden;
+}
+.route{
+  width:100%;height:auto;display:block;
+}
+.route-line{
+  fill:none;stroke:#e8c77a;
+  stroke-width:2;stroke-dasharray:7 7;
+  opacity:.7;
+}
+.stop circle{
+  fill:#07162e;stroke:#e8c77a;stroke-width:2;
+}
+.stop.done circle{fill:#e8c77a}
+.stop text{
+  fill:white;font-size:12px;
+  text-anchor:middle;font-family:Arial;
+}
+.stop .small{fill:#b6c7df;font-size:9px}
+.plane{
+  position:absolute;
+  width:27px;height:27px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:15px;
+  background:#101d35;
+  border:2px solid var(--c);
+  box-shadow:0 0 15px var(--c);
+  transform:translate(-50%,-50%);
+  transition:left 2.5s cubic-bezier(.2,.8,.2,1),
+             top 2.5s cubic-bezier(.2,.8,.2,1);
+  z-index:5;
+}
+.map-canvas{position:relative}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:15px 5px;color:#c1cde0;font-size:11px;
+}
+.stop-list{
+  max-width:1100px;margin:25px auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.stop-item{
+  padding:15px;background:#101d35;
+  border:1px solid #293b58;border-radius:9px;
+}
+.stop-item strong{color:var(--gold);font-size:13px}
+.stop-item p{font-size:11px;color:var(--muted);line-height:1.5}
+.heaven-section{
+  max-width:1100px;margin:35px auto;
+  border:1px solid #6d6148;border-radius:14px;
+  padding:25px;background:linear-gradient(145deg,#172542,#090e20);
+}
+.heaven-section h2{
+  font-family:Georgia,serif;font-weight:normal;
+  color:var(--gold);text-align:center;
+}
+.heaven-card{
+  border-top:1px solid #394762;
+  padding:20px 0;
+}
+.heaven-card h3{font-family:Georgia,serif;font-weight:normal}
+.heaven-card p{font-size:13px;color:#bdc9da;line-height:1.6}
+.heaven-card small{color:var(--gold)}
+.final-heaven{
+  text-align:center;padding:45px 10px;
+  background:radial-gradient(ellipse,#735c37,#15182a 70%);
+  border-radius:12px;margin-top:15px;
+}
+.final-heaven h2{font-size:30px}
+.arrival{
+  display:none;text-align:center;
+  padding:15px;color:var(--gold);
+  font-family:Georgia,serif;font-size:20px;
+}
+footer{text-align:center;padding:40px;color:#8998ae;font-size:10px;letter-spacing:2px}
 @media(max-width:650px){
-  header{padding:18px 5%}
-  header span{display:none}
-  main{padding:25px 14px}
-  .hero{min-height:430px}
-  .stats,.groups,.host-grid{grid-template-columns:1fr}
-  .stat{padding:15px}
-  .stat strong{font-size:22px}
-  .ship-label{font-size:8px}
+  header small{display:none}
+  main{padding:25px 13px}
+  .hero{height:390px}
+  .stats,.groups,.host-grid,.stop-list{grid-template-columns:1fr}
+  .map-header{align-items:flex-start}
+  .map-header h2{font-size:19px}
+  .stop text{font-size:10px}
+  .stop .small{font-size:8px}
 }
 </style>
 </head>
+
 <body>
 <header>
   <div class="brand">MISSION TO HEAVEN</div>
-  <span>SABBATH SCHOOL OFFERING JOURNEY</span>
+  <small>SABBATH SCHOOL JOURNEY</small>
 </header>
 
 <main>
-  <p class="subtitle">ONE MISSION. ONE DESTINATION.</p>
-  <h1>Our Journey Beyond Earth</h1>
-  <p class="subtitle">A JOURNEY OF FAITH, GENEROSITY, AND PURPOSE</p>
+  <div class="intro">
+    <p class="subtitle">ONE MISSION. ONE DESTINATION.</p>
+    <h1>Our Journey Beyond Earth</h1>
+    <p class="subtitle">A JOURNEY OF FAITH, GENEROSITY, AND PURPOSE</p>
+  </div>
 
   <section class="hero">
     <div class="stars"></div>
-    <div class="orbit"></div>
-    <div class="atmosphere"></div>
     <div class="earth"></div>
-    <div id="ships"></div>
-    <div class="hero-caption">EARTH IS ONLY THE BEGINNING</div>
+    <div class="hero-title">EARTH IS ONLY THE BEGINNING</div>
   </section>
+
+  <button class="see-map" onclick="openMap()">SEE MAP OF OUR JOURNEY</button>
 
   <div class="section-title">MISSION OVERVIEW</div>
   <section class="stats">
     <div class="stat">
-      <small>SABBATH MISSION</small>
+      <small>CURRENT SABBATH</small>
       <strong id="weekDisplay">01</strong>
     </div>
     <div class="stat">
@@ -286,12 +312,12 @@ footer{
   <section class="groups" id="groupCards"></section>
 
   <section class="host">
-    <p class="section-title">MISSION CONTROL</p>
+    <div class="section-title">MISSION CONTROL</div>
     <h2>Host Control Panel</h2>
-    <p class="host-note">
-      Update the Sabbath number, weekly target, and each group's offering.
-      Mark a group as missed if it did not reach its target. Its progress for
-      that Sabbath will be limited to halfway.
+    <p class="muted">
+      Enter the offerings for the current Sabbath. Click UPDATE MISSION
+      once after recording the results. Each successful goal advances
+      the group's plane to the next stop. A missed goal advances it halfway.
     </p>
 
     <div class="host-grid">
@@ -300,11 +326,11 @@ footer{
         <input id="weekInput" type="number" min="1" value="1">
       </div>
       <div class="field">
-        <label>STARTING TARGET (₱)</label>
+        <label>STARTING GOAL (₱)</label>
         <input id="baseInput" type="number" min="0" value="500">
       </div>
       <div class="field">
-        <label>INCREASE EVERY SABBATH (₱)</label>
+        <label>INCREASE PER SABBATH (₱)</label>
         <input id="incrementInput" type="number" min="0" value="200">
       </div>
     </div>
@@ -315,55 +341,176 @@ footer{
       <button onclick="updateMission()">UPDATE MISSION</button>
       <button class="secondary" onclick="resetMission()">RESET DATA</button>
     </div>
-    <p class="host-note" id="saveMessage"></p>
+    <p id="saveMessage"></p>
   </section>
 </main>
 
-<footer>
-  UNTIL WE REACH OUR HEAVENLY HOME
-  <br><br>
-  SABBATH SCHOOL MISSION PROJECT
-</footer>
+<!-- MAP SCREEN -->
+<div id="mapScreen">
+  <div class="map-header">
+    <div>
+      <div class="brand">MISSION TO HEAVEN</div>
+      <h2>The Journey Map</h2>
+      <div class="muted">From Earth to our Heavenly Home</div>
+    </div>
+    <button class="secondary" onclick="closeMap()">CLOSE MAP</button>
+  </div>
+
+  <div class="map-wrap">
+    <div class="map-canvas" id="mapCanvas">
+      <svg class="route" viewBox="0 0 900 570" role="img"
+           aria-label="Illustrated journey route from Earth through world destinations and the Three Heavens">
+        <defs>
+          <radialGradient id="spaceGlow">
+            <stop offset="0%" stop-color="#294c79"/>
+            <stop offset="100%" stop-color="#030817"/>
+          </radialGradient>
+        </defs>
+        <rect width="900" height="570" fill="url(#spaceGlow)"/>
+        <g fill="white" opacity=".65">
+          <circle cx="90" cy="60" r="1.5"/><circle cx="230" cy="110" r="2"/>
+          <circle cx="390" cy="55" r="1"/><circle cx="570" cy="90" r="1.5"/>
+          <circle cx="780" cy="55" r="2"/><circle cx="820" cy="220" r="1"/>
+          <circle cx="120" cy="340" r="1"/><circle cx="750" cy="430" r="1.5"/>
+          <circle cx="400" cy="480" r="1"/><circle cx="65" cy="500" r="1.5"/>
+        </g>
+
+        <path class="route-line"
+          d="M100 420 Q170 350 230 365 T370 290 T520 225 T650 160 T770 95"/>
+
+        <g class="stop" id="stop0">
+          <circle cx="100" cy="420" r="13"/>
+          <text x="100" y="448">PHILIPPINES</text>
+          <text class="small" x="100" y="462">START</text>
+        </g>
+        <g class="stop" id="stop1">
+          <circle cx="230" cy="365" r="12"/>
+          <text x="230" y="345">JAPAN</text>
+        </g>
+        <g class="stop" id="stop2">
+          <circle cx="370" cy="290" r="12"/>
+          <text x="370" y="270">SOUTH KOREA</text>
+        </g>
+        <g class="stop" id="stop3">
+          <circle cx="520" cy="225" r="12"/>
+          <text x="520" y="205">SINGAPORE</text>
+        </g>
+        <g class="stop" id="stop4">
+          <circle cx="650" cy="160" r="12"/>
+          <text x="650" y="140">FIRST HEAVEN</text>
+          <text class="small" x="650" y="175">ATMOSPHERIC SKY</text>
+        </g>
+        <g class="stop" id="stop5">
+          <circle cx="770" cy="95" r="12"/>
+          <text x="770" y="70">SECOND HEAVEN</text>
+          <text class="small" x="770" y="112">STARRY UNIVERSE</text>
+        </g>
+        <g class="stop" id="stop6">
+          <circle cx="840" cy="300" r="17"/>
+          <text x="840" y="333">THIRD HEAVEN</text>
+          <text class="small" x="840" y="348">GOD'S DWELLING PLACE</text>
+        </g>
+        <path d="M770 110 Q850 170 840 280" class="route-line"/>
+      </svg>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+  </div>
+
+  <div class="stop-list">
+    <div class="stop-item"><strong>01 · Philippines</strong><p>Our starting point on Earth.</p></div>
+    <div class="stop-item"><strong>02 · Japan</strong><p>A destination on our world tour.</p></div>
+    <div class="stop-item"><strong>03 · South Korea</strong><p>Continuing the journey across the world.</p></div>
+    <div class="stop-item"><strong>04 · Singapore</strong><p>Our final world-tour stop.</p></div>
+    <div class="stop-item"><strong>05 · First Heaven</strong><p>The atmospheric sky surrounding Earth. Genesis 1:20.</p></div>
+    <div class="stop-item"><strong>06 · Second Heaven</strong><p>The sun, moon, planets, and stars. Genesis 1:14–17.</p></div>
+    <div class="stop-item"><strong>07 · Third Heaven</strong><p>God's dwelling place. 2 Corinthians 12:2.</p></div>
+  </div>
+
+  <section class="heaven-section">
+    <h2>The Three Heavens</h2>
+    <div class="heaven-card">
+      <h3>First Heaven — The Atmospheric Sky</h3>
+      <p>The immediate sky surrounding Earth, where clouds form, rain falls, and birds fly.</p>
+      <small>Genesis 1:20 · Matthew 6:26</small>
+    </div>
+    <div class="heaven-card">
+      <h3>Second Heaven — The Starry Universe</h3>
+      <p>The vast universe containing the sun, moon, planets, and stars.</p>
+      <small>Genesis 1:14–17</small>
+    </div>
+    <div class="heaven-card">
+      <h3>Third Heaven — God's Dwelling Place</h3>
+      <p>The heavenly realm associated with God's throne and the heavenly sanctuary.</p>
+      <small>2 Corinthians 12:2 · Hebrews 8:1–2</small>
+    </div>
+    <div class="final-heaven">
+      <div class="subtitle">OUR FINAL DESTINATION</div>
+      <h2>HEAVEN</h2>
+      <p class="muted">Until we reach our Heavenly Home.</p>
+    </div>
+  </section>
+</div>
+
+<footer>UNTIL WE REACH OUR HEAVENLY HOME</footer>
 
 <script>
-const defaultGroups = [
-  {name:"GROUP 1",amount:0,missed:false,color:"#64c9ff"},
-  {name:"GROUP 2",amount:0,missed:false,color:"#e8c77a"},
-  {name:"GROUP 3",amount:0,missed:false,color:"#a88aff"},
-  {name:"GROUP 4",amount:0,missed:false,color:"#71d6a2"}
+const stops=[
+  {name:"Philippines",x:100,y:420},
+  {name:"Japan",x:230,y:365},
+  {name:"South Korea",x:370,y:290},
+  {name:"Singapore",x:520,y:225},
+  {name:"First Heaven",x:650,y:160},
+  {name:"Second Heaven",x:770,y:95},
+  {name:"Third Heaven",x:840,y:300}
 ];
 
-let mission = {
-  week:1,
-  base:500,
-  increment:200,
-  groups:defaultGroups
+const defaultGroups=[
+  {name:"GROUP 1",amount:0,missed:false,color:"#64c9ff",progress:0,lastWeek:0},
+  {name:"GROUP 2",amount:0,missed:false,color:"#e8c77a",progress:0,lastWeek:0},
+  {name:"GROUP 3",amount:0,missed:false,color:"#b69aff",progress:0,lastWeek:0},
+  {name:"GROUP 4",amount:0,missed:false,color:"#71d6a2",progress:0,lastWeek:0}
+];
+
+let mission={
+  week:1,base:500,increment:200,
+  groups:defaultGroups.map(g=>({...g}))
 };
 
 function peso(n){
   return "₱"+Number(n||0).toLocaleString("en-PH");
 }
 
-function loadMission(){
-  const saved=localStorage.getItem("missionToHeaven");
-  if(saved){
-    try{
+function target(){
+  return mission.base+(mission.week-1)*mission.increment;
+}
+
+function loadLocal(){
+  try{
+    const saved=localStorage.getItem("missionToHeaven");
+    if(saved){
       const data=JSON.parse(saved);
       mission={...mission,...data};
       if(!Array.isArray(mission.groups)||mission.groups.length!==4){
         mission.groups=defaultGroups.map(g=>({...g}));
       }
-    }catch(e){}
+    }
+  }catch(e){
+    console.error("Could not load saved mission data",e);
   }
 }
 
-function target(){
-  return mission.base+(mission.week-1)*mission.increment;
+function saveLocal(){
+  localStorage.setItem("missionToHeaven",JSON.stringify(mission));
 }
 
-function progressFor(group){
-  const raw=target()>0?group.amount/target():0;
-  return group.missed?Math.min(raw,.5):Math.min(raw,1);
+function safe(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function journeyPosition(g){
+  return Math.max(0,Math.min(stops.length-1,Number(g.progress)||0));
 }
 
 function render(){
@@ -371,66 +518,33 @@ function render(){
     String(mission.week).padStart(2,"0");
   document.getElementById("targetDisplay").textContent=peso(target());
 
-  const total=mission.groups.reduce((sum,g)=>sum+Number(g.amount||0),0);
+  const total=mission.groups.reduce((s,g)=>s+Number(g.amount||0),0);
   document.getElementById("totalDisplay").textContent=peso(total);
 
   const cards=document.getElementById("groupCards");
   cards.innerHTML="";
 
-  mission.groups.forEach((g,i)=>{
-    const progress=progressFor(g);
-    const percent=Math.round(progress*100);
-    const status=g.missed?"HALFWAY PROGRESS":
-      (percent>=100?"TARGET REACHED":"IN FLIGHT");
+  mission.groups.forEach(g=>{
+    const achieved=Number(g.amount)>=target();
+    const pct=target()>0?Math.min(100,Number(g.amount)/target()*100):100;
+    const stopIndex=Math.floor(journeyPosition(g));
+    const next=stops[Math.min(stopIndex+1,stops.length-1)];
 
     cards.innerHTML+=`
-      <article class="group-card">
-        <div class="color-line" style="background:${g.color}"></div>
-        <div class="group-top">
-          <div class="group-name">${safe(g.name)}</div>
-          <div class="group-status">${status}</div>
-        </div>
-        <div class="group-amount">${peso(g.amount)}</div>
-        <div class="group-target">Weekly target: ${peso(target())}</div>
-        <div class="progress">
-          <div style="width:${percent}%;background:${g.color}"></div>
-        </div>
-        <div class="group-target" style="margin-top:9px">
-          ${percent}% mission progress
-        </div>
+      <article class="group-card" style="--c:${g.color}">
+        <div class="group-name">${safe(g.name)}</div>
+        <div class="status">${achieved?"GOAL ACHIEVED":"IN FLIGHT"}</div>
+        <div class="amount">${peso(g.amount)}</div>
+        <div class="muted">Weekly goal: ${peso(target())}</div>
+        <div class="progress"><div style="width:${pct}%;background:${g.color}"></div></div>
+        <p class="muted">${Math.round(pct)}% of this Sabbath's goal</p>
+        <p class="muted">Current destination: ${safe(stops[stopIndex].name)}</p>
+        <p class="muted">Next stop: ${safe(next.name)}</p>
       </article>`;
   });
 
-  renderShips();
   renderInputs();
-}
-
-function renderShips(){
-  const container=document.getElementById("ships");
-  container.innerHTML="";
-  const positions=[
-    {x:22,y:40},
-    {x:78,y:35},
-    {x:30,y:76},
-    {x:73,y:72}
-  ];
-
-  mission.groups.forEach((g,i)=>{
-    const p=positions[i];
-    const progress=progressFor(g);
-    const x=p.x+(progress*12);
-    const y=p.y-(progress*10);
-
-    container.innerHTML+=`
-      <div class="ship" style="left:${x}%;top:${y}%;--ship-color:${g.color}">
-        <div class="ship-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2c-3 3-5 8-5 13l5 4 5-4c0-5-2-10-5-13zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7 14l-4 3v4l6-3m8-4 4 3v4l-6-3"/>
-          </svg>
-        </div>
-        <div class="ship-label">${safe(g.name)}</div>
-      </div>`;
-  });
+  renderPlanes();
 }
 
 function renderInputs(){
@@ -444,10 +558,10 @@ function renderInputs(){
   mission.groups.forEach((g,i)=>{
     area.innerHTML+=`
       <div class="group-input">
-        <h3 style="color:${g.color}">${safe(g.name)}</h3>
+        <strong style="color:${g.color}">${safe(g.name)}</strong>
         <div class="field">
           <label>GROUP NAME</label>
-          <input id="name${i}" type="text" value="${safe(g.name)}">
+          <input id="name${i}" value="${safe(g.name)}">
         </div>
         <div class="field">
           <label>OFFERING AMOUNT (₱)</label>
@@ -455,47 +569,154 @@ function renderInputs(){
         </div>
         <label class="check">
           <input id="missed${i}" type="checkbox" ${g.missed?"checked":""}>
-          Group missed this Sabbath's target — limit progress to halfway
+          Mark as missed goal (advance halfway)
         </label>
       </div>`;
   });
 }
 
 function updateMission(){
-  mission.week=Math.max(1,Number(document.getElementById("weekInput").value)||1);
+  const newWeek=Math.max(1,Number(document.getElementById("weekInput").value)||1);
   mission.base=Math.max(0,Number(document.getElementById("baseInput").value)||0);
   mission.increment=Math.max(0,Number(document.getElementById("incrementInput").value)||0);
+
+  const oldWeek=mission.week;
+  mission.week=newWeek;
 
   mission.groups.forEach((g,i)=>{
     g.name=document.getElementById("name"+i).value.trim()||"GROUP "+(i+1);
     g.amount=Math.max(0,Number(document.getElementById("amount"+i).value)||0);
     g.missed=document.getElementById("missed"+i).checked;
+
+    // Apply journey progress only once per Sabbath.
+    if(newWeek>Number(g.lastWeek||0)){
+      const reachedGoal=g.amount>=target();
+      if(reachedGoal){
+        g.progress=Math.min(stops.length-1,Number(g.progress||0)+1);
+      }else if(g.missed){
+        g.progress=Math.min(stops.length-1,Number(g.progress||0)+0.5);
+      }
+      g.lastWeek=newWeek;
+    }
   });
 
-  localStorage.setItem("missionToHeaven",JSON.stringify(mission));
+  saveLocal();
   render();
   document.getElementById("saveMessage").textContent=
-    "Mission updated and saved in this browser.";
+    "Mission updated and saved in this browser. Airplane positions are updated.";
+  if(document.getElementById("mapScreen").style.display==="block"){
+    renderPlanes();
+  }
+}
+
+function renderPlanes(){
+  const canvas=document.getElementById("mapCanvas");
+  canvas.querySelectorAll(".plane").forEach(p=>p.remove());
+
+  const legend=document.getElementById("mapLegend");
+  legend.innerHTML="";
+
+  mission.groups.forEach((g,i)=>{
+    const pos=journeyPosition(g);
+    const index=Math.min(Math.floor(pos),stops.length-1);
+    const fraction=pos>=stops.length-1?0:pos-index;
+    const a=stops[index];
+    const b=stops[Math.min(index+1,stops.length-1)];
+    const x=a.x+(b.x-a.x)*fraction;
+    const y=a.y+(b.y-a.y)*fraction;
+
+    const plane=document.createElement("div");
+    plane.className="plane";
+    plane.style.setProperty("--c",g.color);
+    plane.style.left=(x/900*100)+"%";
+    plane.style.top=(y/570*100)+"%";
+    plane.title=g.name;
+    plane.innerHTML="✈";
+    canvas.appendChild(plane);
+
+    legend.innerHTML+=`
+      <span style="color:${g.color}">● ${safe(g.name)}</span>`;
+  });
+
+  stops.forEach((s,i)=>{
+    const marker=document.getElementById("stop"+i);
+    if(marker){
+      const reached=mission.groups.some(g=>journeyPosition(g)>=i);
+      marker.classList.toggle("done",reached);
+    }
+  });
+}
+
+function openMap(){
+  document.getElementById("mapScreen").style.display="block";
+  renderPlanes();
+  document.body.style.overflow="hidden";
+}
+function closeMap(){
+  document.getElementById("mapScreen").style.display="none";
+  document.body.style.overflow="";
 }
 
 function resetMission(){
-  if(!confirm("Reset all mission data? This cannot be undone."))return;
+  if(!confirm("Reset all groups' offerings and journey progress?"))return;
   mission={
     week:1,base:500,increment:200,
     groups:defaultGroups.map(g=>({...g}))
   };
-  localStorage.removeItem("missionToHeaven");
+  saveLocal();
   render();
   document.getElementById("saveMessage").textContent="Mission data reset.";
 }
 
-function safe(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
+/* OPTIONAL FIREBASE CONNECTION
+   Add your Firebase project's configuration below.
+   Create a Realtime Database and set up appropriate security rules.
+   Do not publish database credentials or leave a public writable database.
+*/
+const firebaseConfig={
+  apiKey:"YOUR_API_KEY",
+  authDomain:"YOUR_PROJECT.firebaseapp.com",
+  databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId:"YOUR_PROJECT",
+  appId:"YOUR_APP_ID"
+};
+
+const firebaseReady=
+  firebaseConfig.apiKey!=="YOUR_API_KEY" &&
+  firebaseConfig.databaseURL.includes("firebaseio.com");
+
+if(firebaseReady){
+  const script=document.createElement("script");
+  script.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+  script.onload=()=>{
+    const dbScript=document.createElement("script");
+    dbScript.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js";
+    dbScript.onload=()=>{
+      firebase.initializeApp(firebaseConfig);
+      const db=firebase.database().ref("missionToHeaven");
+      db.on("value",snapshot=>{
+        const data=snapshot.val();
+        if(data){
+          mission=data;
+          saveLocal();
+          render();
+        }
+      });
+      window.saveSharedMission=()=>{
+        db.set(mission);
+      };
+      const originalUpdate=updateMission;
+      window.updateMission=()=>{
+        originalUpdate();
+        window.saveSharedMission();
+      };
+    };
+    document.head.appendChild(dbScript);
+  };
+  document.head.appendChild(script);
 }
 
-loadMission();
+loadLocal();
 render();
 </script>
 </body>
