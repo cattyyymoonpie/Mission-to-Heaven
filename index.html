@@ -45,8 +45,7 @@ h1{
   overflow:hidden;
   border:1px solid #263753;
   border-radius:18px;
-  background:
-    radial-gradient(ellipse at 50% 65%,#152b53 0%,#09152f 38%,#030817 75%);
+  background:radial-gradient(ellipse at 50% 65%,#152b53 0%,#09152f 38%,#030817 75%);
   margin-top:30px;
 }
 .stars{
@@ -205,7 +204,7 @@ h1{
 }
 .field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:11px;color:var(--muted)}
-input,select{
+input{
   width:100%;padding:12px;
   color:white;background:#071127;
   border:1px solid #344563;border-radius:6px;
@@ -352,7 +351,7 @@ function loadMission(){
       const data=JSON.parse(saved);
       mission={...mission,...data};
       if(!Array.isArray(mission.groups)||mission.groups.length!==4){
-        mission.groups=defaultGroups;
+        mission.groups=defaultGroups.map(g=>({...g}));
       }
     }catch(e){}
   }
