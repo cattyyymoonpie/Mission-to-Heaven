@@ -4,1121 +4,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mission to Heaven | Sabbath School</title>
-
+<title>Mission to Heaven</title>
 <style>
-:root {
-  --gold: #e8c77a;
-  --navy: #050b1b;
-  --panel: #101d35;
-  --muted: #a9b8ce;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--navy);
-  color: #f5f7ff;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 22px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #071126;
-  border-bottom: 1px solid #263753;
-}
-.brand {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 13px;
-  font-weight: bold;
-}
-header small {
-  color: var(--muted);
-  letter-spacing: 2px;
-}
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 20px;
-}
-.intro { text-align: center; }
-h1 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: clamp(38px, 6vw, 66px);
-  margin: 15px 0;
-}
-.subtitle {
-  color: #aebdd3;
-  letter-spacing: 3px;
-  font-size: 11px;
-}
-button {
-  cursor: pointer;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #111a2d;
-  border-radius: 5px;
-  padding: 13px 20px;
-  font-weight: bold;
-}
-button.secondary {
-  background: transparent;
-  color: var(--gold);
-}
-.hero {
-  height: 480px;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #263753;
-  border-radius: 18px;
-  margin-top: 30px;
-  background: radial-gradient(ellipse at 50% 60%, #183968, #09152d 50%, #020714 85%);
-}
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 15% 20%, white 99%, transparent),
-    radial-gradient(1px 1px at 40% 35%, white 99%, transparent),
-    radial-gradient(2px 2px at 75% 15%, #b9d8ff 99%, transparent),
-    radial-gradient(1px 1px at 90% 65%, white 99%, transparent),
-    radial-gradient(1px 1px at 60% 80%, white 99%, transparent);
-  background-size: 240px 210px;
-}
-.earth {
-  position: absolute;
-  width: min(68vw, 520px);
-  height: min(68vw, 520px);
-  min-width: 300px;
-  min-height: 300px;
-  left: 50%;
-  top: 57%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 30% 35%, #8cb8c9 0%, transparent 13%),
-    radial-gradient(ellipse at 40% 40%, #5e956b 0 8%, transparent 9%),
-    radial-gradient(ellipse at 60% 50%, #6b9b65 0 12%, transparent 13%),
-    radial-gradient(circle at 35% 35%, #5b9fca, #14558a 55%, #020b25 85%);
-  box-shadow: 0 0 35px #4eaeff, 0 0 100px #1764b5, inset -45px -25px 65px #010817;
-}
-.earth:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: linear-gradient(110deg, transparent 40%, rgba(0,0,0,.7));
-}
-.hero-title {
-  position: absolute;
-  bottom: 20px;
-  width: 100%;
-  text-align: center;
-  letter-spacing: 4px;
-  color: #d6e4f5;
-  font-size: 11px;
-}
-.section-title {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin: 38px 0 16px;
-}
-.stats, .groups {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-}
-.stat, .group-card, .host {
-  background: var(--panel);
-  border: 1px solid #293b58;
-  border-radius: 12px;
-  padding: 20px;
-}
-.stat small, .muted {
-  color: var(--muted);
-  font-size: 11px;
-}
-.stat strong {
-  display: block;
-  color: var(--gold);
-  font-size: 25px;
-  margin-top: 10px;
-}
-.groups { grid-template-columns: repeat(2, 1fr); }
-.group-card {
-  position: relative;
-  overflow: hidden;
-}
-.group-card:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--c);
-}
-.group-name {
-  font-family: Georgia, serif;
-  font-size: 18px;
-}
-.amount { font-size: 25px; margin: 18px 0 5px; }
-.progress {
-  height: 7px;
-  background: #29364d;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 14px;
-}
-.progress div {
-  height: 100%;
-  transition: width 1s;
-}
-.status {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-.see-map {
-  display: block;
-  margin: 25px auto;
-  padding: 16px 35px;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-.host { margin-top: 35px; }
-.host h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-}
-.host-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: 12px;
-}
-label {
-  font-size: 11px;
-  color: var(--muted);
-}
-input {
-  background: #071126;
-  color: white;
-  border: 1px solid #354766;
-  border-radius: 5px;
-  padding: 12px;
-  width: 100%;
-}
-.group-input {
-  padding: 15px;
-  border: 1px solid #293b58;
-  border-radius: 8px;
-  margin-top: 13px;
-}
-.check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-.check input { width: auto; }
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-#saveMessage {
-  font-size: 11px;
-  color: #a8b6cc;
-  margin-top: 15px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-/* FULL-SCREEN JOURNEY MAP */
-#mapScreen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  overflow: auto;
-  background: #030817;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#061426;color:#fff;
+ font-family:Poppins,sans-serif;overflow:hidden;
 }
-.map-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  max-width: 1150px;
-  margin: 0 auto 25px;
+#map{
+ width:100vw;height:100vh;display:block;
+ background:radial-gradient(ellipse at 50% 45%,#174568,#09223c 55%,#04101f);
 }
-.map-header h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
+.title{
+ position:fixed;top:18px;left:50%;transform:translateX(-50%);
+ text-align:center;pointer-events:none;z-index:2;
+ width:90%;
 }
-.map-wrap {
-  max-width: 1150px;
-  margin: auto;
-  background: radial-gradient(ellipse at center, #18385b, #030817 85%);
-  border: 1px solid #263753;
-  border-radius: 15px;
-  padding: 10px;
-  overflow: hidden;
+.title h1{
+ margin:0;color:#f0d397;font:600 clamp(20px,4vw,36px) Cinzel,serif;
+ letter-spacing:3px;text-shadow:0 3px 18px #000;
 }
-.map-canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1000 / 650;
-  overflow: hidden;
+.title p{
+ margin:5px 0;color:#c5d7e6;font-size:10px;letter-spacing:3px;
 }
-.map-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.legend{
+ position:fixed;left:16px;bottom:16px;z-index:3;
+ background:#061426d9;border:1px solid #b99b6255;
+ padding:11px 14px;border-radius:12px;
+ display:flex;flex-wrap:wrap;gap:10px;
 }
-.map-svg text {
-  font-family: Arial, sans-serif;
-  text-anchor: middle;
-  fill: #fff;
+.legend span{font-size:10px;color:#e2e8ee;display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.control{
+ position:fixed;right:17px;bottom:17px;z-index:5;
+ border:1px solid #d8b86d;background:#102b43;color:#f2d493;
+ border-radius:30px;padding:11px 18px;cursor:pointer;
+ font-size:11px;letter-spacing:1px;
 }
-.map-svg .month-label {
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
+dialog{
+ width:min(440px,92vw);border:1px solid #b99b62;
+ border-radius:18px;background:#0c2036;color:white;
+ padding:24px;max-height:85vh;overflow:auto;
 }
-.map-svg .destination-label {
-  font-size: 10px;
-  fill: #c0d0e7;
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+dialog h2{font:600 22px Cinzel;color:#f0d397;margin:0 0 8px}
+dialog p{font-size:11px;color:#aebfd0;line-height:1.6}
+.field{margin:13px 0}
+.field label{display:block;font-size:11px;color:#c7d4e0;margin-bottom:6px}
+.field input,.field select{
+ width:100%;padding:10px;border:1px solid #3a526a;
+ border-radius:8px;background:#061426;color:white;
 }
-.map-svg .island {
-  fill: #397c70;
-  stroke: #8ed4a7;
-  stroke-width: 2;
+.group{border:1px solid #29445e;border-radius:11px;padding:12px;margin:12px 0}
+.group h3{font-size:12px;margin:0 0 10px}
+.group label{font-size:10px;color:#b9c8d6;display:block;margin:8px 0 4px}
+.group input{width:100%;padding:9px;background:#061426;color:white;border:1px solid #3a526a;border-radius:7px}
+.actions{display:flex;gap:9px;margin-top:18px}
+.actions button{
+ flex:1;padding:11px;border-radius:8px;cursor:pointer;
+ border:1px solid #b99b62;background:#d9bd7a;color:#102033;font-weight:600;
 }
-.map-svg .island-highlight {
-  fill: #6cae82;
-  opacity: .7;
-}
-.map-svg .route-line {
-  fill: none;
-  stroke: #e8c77a;
-  stroke-width: 3;
-  stroke-dasharray: 8 9;
-  opacity: .8;
-}
-.map-svg .marker {
-  fill: #07162e;
-  stroke: #e8c77a;
-  stroke-width: 3;
-}
-.map-svg .marker.reached {
-  fill: #e8c77a;
-}
-.map-svg .heaven-marker {
-  fill: #1b2846;
-  stroke: #f1d99a;
-  stroke-width: 3;
-}
-.map-svg .heaven-label {
-  fill: #f3dca4;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-.map-svg .cloud {
-  fill: #b7cce4;
-  opacity: .45;
-}
-.map-svg .star {
-  fill: white;
-  opacity: .8;
-}
-
-/* ACTUAL MINIATURE AIRPLANES */
-.plane {
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  transform: translate(-50%, -50%);
-  transition:
-    left 2.5s cubic-bezier(.2,.8,.2,1),
-    top 2.5s cubic-bezier(.2,.8,.2,1);
-  z-index: 5;
-  filter: drop-shadow(0 0 8px var(--c));
-  pointer-events: none;
-}
-.plane svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.plane-label {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 9px;
-  font-weight: bold;
-  color: var(--c);
-  text-shadow: 0 1px 5px #000;
-  background: rgba(3,8,23,.7);
-  padding: 3px 5px;
-  border-radius: 3px;
-}
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 15px 5px;
-  color: #c1cde0;
-  font-size: 11px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.legend-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-.map-instructions {
-  max-width: 1150px;
-  margin: 15px auto;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-.stop-list {
-  max-width: 1150px;
-  margin: 25px auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.stop-item {
-  padding: 15px;
-  background: #101d35;
-  border: 1px solid #293b58;
-  border-radius: 9px;
-}
-.stop-item strong {
-  color: var(--gold);
-  font-size: 13px;
-}
-.stop-item p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.heaven-section {
-  max-width: 1150px;
-  margin: 35px auto;
-  border: 1px solid #6d6148;
-  border-radius: 14px;
-  padding: 25px;
-  background: linear-gradient(145deg, #172542, #090e20);
-}
-.heaven-section h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  color: var(--gold);
-  text-align: center;
-}
-.heaven-card {
-  border-top: 1px solid #394762;
-  padding: 20px 0;
-}
-.heaven-card h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-}
-.heaven-card p {
-  font-size: 13px;
-  color: #bdc9da;
-  line-height: 1.6;
-}
-.heaven-card small { color: var(--gold); }
-.final-heaven {
-  text-align: center;
-  padding: 45px 10px;
-  background: radial-gradient(ellipse, #735c37, #15182a 70%);
-  border-radius: 12px;
-  margin-top: 15px;
-}
-.final-heaven h2 { font-size: 30px; }
-footer {
-  text-align: center;
-  padding: 40px;
-  color: #8998ae;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-@media(max-width:650px) {
-  header small { display: none; }
-  main { padding: 25px 13px; }
-  .hero { height: 360px; }
-  .stats, .groups, .host-grid, .stop-list {
-    grid-template-columns: 1fr;
-  }
-  .map-header { align-items: flex-start; }
-  .map-header h2 { font-size: 19px; }
-  .plane { width: 36px; height: 36px; }
-  .plane-label { font-size: 7px; }
+.actions .close{background:transparent;color:#e5cc91}
+#message{font-size:11px;color:#b9d8c5;min-height:16px;margin-top:10px}
+@media(max-width:600px){
+ .title{top:12px}
+ .title p{font-size:8px;letter-spacing:1.5px}
+ .legend{left:8px;bottom:8px;gap:7px;padding:8px}
+ .legend span{font-size:8px}
+ .control{right:8px;bottom:8px;padding:10px 12px;font-size:9px}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="brand">MISSION TO HEAVEN</div>
-  <small>SABBATH SCHOOL JOURNEY</small>
-</header>
-
-<main>
-  <div class="intro">
-    <p class="subtitle">ONE MISSION. ONE DESTINATION.</p>
-    <h1>Our Journey Beyond Earth</h1>
-    <p class="subtitle">A JOURNEY OF FAITH, GENEROSITY, AND PURPOSE</p>
-  </div>
-
-  <section class="hero">
-    <div class="stars"></div>
-    <div class="earth"></div>
-    <div class="hero-title">EARTH IS ONLY THE BEGINNING</div>
-  </section>
-
-  <button class="see-map" onclick="openMap()">SEE MAP OF OUR JOURNEY</button>
-
-  <div class="section-title">MISSION OVERVIEW</div>
-  <section class="stats">
-    <div class="stat">
-      <small>CURRENT MONTH</small>
-      <strong id="monthDisplay">JANUARY</strong>
-    </div>
-    <div class="stat">
-      <small>MONTHLY TARGET</small>
-      <strong id="targetDisplay">₱500</strong>
-    </div>
-    <div class="stat">
-      <small>TOTAL OFFERINGS</small>
-      <strong id="totalDisplay">₱0</strong>
-    </div>
-  </section>
-
-  <div class="section-title">THE FOUR CREWS</div>
-  <section class="groups" id="groupCards"></section>
-
-  <section class="host">
-    <div class="section-title">MISSION CONTROL</div>
-    <h2>Host Control Panel</h2>
-    <p class="muted">
-      Enter each group's monthly offering. When a group reaches its target,
-      its airplane advances to the next destination. If it misses the target,
-      it advances halfway. Record each month only once.
-    </p>
-
-    <div class="host-grid">
-      <div class="field">
-        <label>MONTH NUMBER (1–12)</label>
-        <input id="monthInput" type="number" min="1" max="12" value="1">
-      </div>
-      <div class="field">
-        <label>STARTING GOAL (₱)</label>
-        <input id="baseInput" type="number" min="0" value="500">
-      </div>
-      <div class="field">
-        <label>INCREASE EACH MONTH (₱)</label>
-        <input id="incrementInput" type="number" min="0" value="200">
-      </div>
-    </div>
-
-    <div id="groupInputs"></div>
-
-    <div class="actions">
-      <button onclick="updateMission()">UPDATE MISSION</button>
-      <button class="secondary" onclick="resetMission()">RESET DATA</button>
-    </div>
-    <p id="saveMessage"></p>
-  </section>
-</main>
-
-<!-- JOURNEY MAP -->
-<div id="mapScreen">
-  <div class="map-header">
-    <div>
-      <div class="brand">MISSION TO HEAVEN</div>
-      <h2>The Twelve Destinations</h2>
-      <div class="muted">Nine islands. Three Heavens. One journey.</div>
-    </div>
-    <button class="secondary" onclick="closeMap()">CLOSE MAP</button>
-  </div>
-
-  <div class="map-wrap">
-    <div class="map-canvas" id="mapCanvas">
-      <svg class="map-svg" viewBox="0 0 1000 650"
-           xmlns="http://www.w3.org/2000/svg"
-           role="img" aria-label="Twelve destination adventure map">
-
-        <defs>
-          <radialGradient id="ocean" cx="50%" cy="45%" r="75%">
-            <stop offset="0%" stop-color="#17466a"/>
-            <stop offset="65%" stop-color="#0a2444"/>
-            <stop offset="100%" stop-color="#030817"/>
-          </radialGradient>
-          <linearGradient id="islandColor" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#83bd85"/>
-            <stop offset="100%" stop-color="#28665c"/>
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="5" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-
-        <rect width="1000" height="650" fill="url(#ocean)"/>
-
-        <!-- STARS -->
-        <g class="star">
-          <circle cx="65" cy="60" r="2"/>
-          <circle cx="260" cy="90" r="1.5"/>
-          <circle cx="430" cy="45" r="2"/>
-          <circle cx="720" cy="70" r="1.5"/>
-          <circle cx="920" cy="100" r="2"/>
-          <circle cx="850" cy="440" r="1.5"/>
-          <circle cx="120" cy="510" r="2"/>
-          <circle cx="480" cy="590" r="1.5"/>
-        </g>
-
-        <!-- OCEAN DECORATION -->
-        <g fill="none" stroke="#5ba1b3" opacity=".12">
-          <path d="M0 180 Q150 140 300 180 T600 180 T1000 180"/>
-          <path d="M0 450 Q150 410 300 450 T600 450 T1000 450"/>
-          <path d="M0 550 Q150 510 300 550 T600 550 T1000 550"/>
-        </g>
-
-        <!-- ROUTE THROUGH THE NINE ISLANDS -->
-        <path class="route-line"
-          d="M100 500
-             Q160 440 230 440
-             Q300 440 350 350
-             Q420 270 490 300
-             Q560 330 630 220
-             Q690 140 760 190
-             Q820 240 850 320
-             Q880 390 780 450
-             Q710 510 650 550
-             Q570 600 500 570
-             Q420 540 350 590
-             Q280 625 180 580"/>
-
-        <!-- ISLAND 1 -->
-        <g id="stop0">
-          <path class="island" d="M65 475 Q75 445 110 448 Q145 435 155 465 Q168 490 137 508 Q105 525 78 505Z"/>
-          <path class="island-highlight" d="M88 468 Q110 448 130 465 Q115 480 95 485Z"/>
-          <circle class="marker" cx="110" cy="480" r="11"/>
-          <text class="month-label" x="110" y="535">JANUARY</text>
-          <text class="destination-label" x="110" y="550">ISLAND 01</text>
-        </g>
-
-        <!-- ISLAND 2 -->
-        <g id="stop1">
-          <path class="island" d="M190 405 Q205 380 235 390 Q265 385 275 412 Q282 440 250 448 Q220 458 198 435Z"/>
-          <path class="island-highlight" d="M210 405 Q232 390 251 405 L230 425Z"/>
-          <circle class="marker" cx="235" cy="420" r="11"/>
-          <text class="month-label" x="235" y="470">FEBRUARY</text>
-          <text class="destination-label" x="235" y="485">ISLAND 02</text>
-        </g>
-
-        <!-- ISLAND 3 -->
-        <g id="stop2">
-          <path class="island" d="M310 325 Q320 290 355 292 Q390 290 398 320 Q405 348 375 365 Q340 380 315 355Z"/>
-          <path class="island-highlight" d="M332 315 Q354 295 376 315 L351 339Z"/>
-          <circle class="marker" cx="355" cy="330" r="11"/>
-          <text class="month-label" x="355" y="385">MARCH</text>
-          <text class="destination-label" x="355" y="400">ISLAND 03</text>
-        </g>
-
-        <!-- ISLAND 4 -->
-        <g id="stop3">
-          <path class="island" d="M440 270 Q450 240 482 240 Q515 238 527 268 Q535 295 505 310 Q470 325 448 300Z"/>
-          <path class="island-highlight" d="M462 260 Q483 240 506 260 L482 285Z"/>
-          <circle class="marker" cx="485" cy="278" r="11"/>
-          <text class="month-label" x="485" y="330">APRIL</text>
-          <text class="destination-label" x="485" y="345">ISLAND 04</text>
-        </g>
-
-        <!-- ISLAND 5 -->
-        <g id="stop4">
-          <path class="island" d="M585 180 Q595 150 625 155 Q660 150 675 180 Q680 210 650 225 Q615 235 590 210Z"/>
-          <path class="island-highlight" d="M610 175 Q632 155 655 177 L630 198Z"/>
-          <circle class="marker" cx="630" cy="190" r="11"/>
-          <text class="month-label" x="630" y="250">MAY</text>
-          <text class="destination-label" x="630" y="265">ISLAND 05</text>
-        </g>
-
-        <!-- ISLAND 6 -->
-        <g id="stop5">
-          <path class="island" d="M720 145 Q735 115 765 125 Q795 125 803 153 Q808 180 780 193 Q745 200 725 177Z"/>
-          <path class="island-highlight" d="M745 140 Q765 122 785 145 L762 165Z"/>
-          <circle class="marker" cx="765" cy="155" r="11"/>
-          <text class="month-label" x="765" y="215">JUNE</text>
-          <text class="destination-label" x="765" y="230">ISLAND 06</text>
-        </g>
-
-        <!-- ISLAND 7 -->
-        <g id="stop6">
-          <path class="island" d="M815 280 Q830 250 860 255 Q890 260 900 285 Q907 315 878 328 Q845 340 823 315Z"/>
-          <path class="island-highlight" d="M840 275 Q860 255 880 280 L857 300Z"/>
-          <circle class="marker" cx="860" cy="295" r="11"/>
-          <text class="month-label" x="860" y="355">JULY</text>
-          <text class="destination-label" x="860" y="370">ISLAND 07</text>
-        </g>
-
-        <!-- ISLAND 8 -->
-        <g id="stop7">
-          <path class="island" d="M740 420 Q755 390 785 398 Q818 400 825 428 Q830 455 800 470 Q765 480 745 455Z"/>
-          <path class="island-highlight" d="M765 415 Q785 395 805 420 L780 440Z"/>
-          <circle class="marker" cx="785" cy="435" r="11"/>
-          <text class="month-label" x="785" y="495">AUGUST</text>
-          <text class="destination-label" x="785" y="510">ISLAND 08</text>
-        </g>
-
-        <!-- ISLAND 9 -->
-        <g id="stop8">
-          <path class="island" d="M590 510 Q605 480 638 490 Q670 490 680 518 Q685 548 655 563 Q620 575 598 548Z"/>
-          <path class="island-highlight" d="M615 505 Q635 485 657 508 L632 530Z"/>
-          <circle class="marker" cx="635" cy="525" r="11"/>
-          <text class="month-label" x="635" y="590">SEPTEMBER</text>
-          <text class="destination-label" x="635" y="605">ISLAND 09</text>
-        </g>
-
-        <!-- DESTINATION 10: FIRST HEAVEN -->
-        <g id="stop9">
-          <g class="cloud">
-            <ellipse cx="380" cy="560" rx="62" ry="18"/>
-            <ellipse cx="350" cy="550" rx="28" ry="20"/>
-            <ellipse cx="405" cy="548" rx="35" ry="24"/>
-          </g>
-          <circle class="heaven-marker" cx="380" cy="550" r="18"/>
-          <text class="heaven-label" x="380" y="505">FIRST HEAVEN</text>
-          <text class="destination-label" x="380" y="610">OCTOBER · ATMOSPHERIC SKY</text>
-        </g>
-
-        <!-- DESTINATION 11: SECOND HEAVEN -->
-        <g id="stop10">
-          <g class="star">
-            <circle cx="210" cy="160" r="3"/>
-            <circle cx="280" cy="125" r="2"/>
-            <circle cx="350" cy="190" r="2.5"/>
-            <circle cx="430" cy="130" r="2"/>
-            <circle cx="500" cy="175" r="3"/>
-          </g>
-          <circle class="heaven-marker" cx="270" cy="190" r="21"/>
-          <circle cx="270" cy="190" r="34" fill="none" stroke="#8cbcff" opacity=".5"/>
-          <text class="heaven-label" x="270" y="105">SECOND HEAVEN</text>
-          <text class="destination-label" x="270" y="245">NOVEMBER · STARRY UNIVERSE</text>
-        </g>
-
-        <!-- DESTINATION 12: THIRD HEAVEN -->
-        <g id="stop11">
-          <circle cx="100" cy="100" r="75" fill="#d7b875" opacity=".08" filter="url(#glow)"/>
-          <path d="M55 110 L100 55 L145 110 V150 H55Z"
-                fill="#b99b65" stroke="#f1d99a" stroke-width="2"/>
-          <path d="M73 110 V140 M100 110 V140 M127 110 V140"
-                stroke="#f8e6b8" stroke-width="5"/>
-          <path d="M45 110 H155" stroke="#f1d99a" stroke-width="3"/>
-          <circle class="heaven-marker" cx="100" cy="100" r="10"/>
-          <text class="heaven-label" x="100" y="195">THIRD HEAVEN</text>
-          <text class="destination-label" x="100" y="212">DECEMBER · GOD'S DWELLING PLACE</text>
-        </g>
-
-        <!-- CONNECTING ROUTE TO HEAVEN -->
-        <path class="route-line"
-          d="M590 525 Q500 600 380 550 Q300 450 270 190 Q220 130 100 100"/>
-      </svg>
-    </div>
-
-    <div class="map-legend" id="mapLegend"></div>
-  </div>
-
-  <p class="map-instructions">
-    Each airplane represents a group. Its position changes independently
-    according to its monthly offering progress. The nine island destinations
-    represent January through September. October, November, and December
-    represent the Three Heavens.
-  </p>
-
-  <div class="stop-list">
-    <div class="stop-item"><strong>01 · January Island</strong><p>Beginning of our journey.</p></div>
-    <div class="stop-item"><strong>02 · February Island</strong><p>The second destination.</p></div>
-    <div class="stop-item"><strong>03 · March Island</strong><p>Our journey continues.</p></div>
-    <div class="stop-item"><strong>04 · April Island</strong><p>Another milestone reached.</p></div>
-    <div class="stop-item"><strong>05 · May Island</strong><p>Keep moving forward.</p></div>
-    <div class="stop-item"><strong>06 · June Island</strong><p>Halfway through the islands.</p></div>
-    <div class="stop-item"><strong>07 · July Island</strong><p>Our mission continues.</p></div>
-    <div class="stop-item"><strong>08 · August Island</strong><p>One more island to go.</p></div>
-    <div class="stop-item"><strong>09 · September Island</strong><p>Final island destination.</p></div>
-    <div class="stop-item"><strong>10 · First Heaven</strong><p>The atmospheric sky surrounding Earth. Genesis 1:20.</p></div>
-    <div class="stop-item"><strong>11 · Second Heaven</strong><p>The sun, moon, planets, and stars. Genesis 1:14–17.</p></div>
-    <div class="stop-item"><strong>12 · Third Heaven</strong><p>God's dwelling place. 2 Corinthians 12:2.</p></div>
-  </div>
-
-  <section class="heaven-section">
-    <h2>The Three Heavens</h2>
-
-    <div class="heaven-card">
-      <h3>First Heaven — The Atmospheric Sky</h3>
-      <p>The immediate sky surrounding Earth, where clouds form, rain falls, and birds fly.</p>
-      <small>Genesis 1:20 · Matthew 6:26</small>
-    </div>
-
-    <div class="heaven-card">
-      <h3>Second Heaven — The Starry Universe</h3>
-      <p>The vast universe containing the sun, moon, planets, and stars.</p>
-      <small>Genesis 1:14–17</small>
-    </div>
-
-    <div class="heaven-card">
-      <h3>Third Heaven — God's Dwelling Place</h3>
-      <p>The heavenly realm associated with God's throne and the heavenly sanctuary.</p>
-      <small>2 Corinthians 12:2 · Hebrews 8:1–2</small>
-    </div>
-
-    <div class="final-heaven">
-      <div class="subtitle">OUR FINAL DESTINATION</div>
-      <h2>HEAVEN</h2>
-      <p class="muted">Until we reach our Heavenly Home.</p>
-    </div>
-  </section>
+<div class="title">
+ <h1>MISSION TO HEAVEN</h1>
+ <p>52 SABBATHS · ONE JOURNEY · ONE DESTINATION</p>
 </div>
 
-<footer>MISSION TO HEAVEN · SABBATH SCHOOL JOURNEY</footer>
+<svg id="map" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid meet">
+ <defs>
+  <radialGradient id="water">
+   <stop offset="0%" stop-color="#205a78"/>
+   <stop offset="65%" stop-color="#103752"/>
+   <stop offset="100%" stop-color="#071b30"/>
+  </radialGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#b2b17a"/>
+   <stop offset=".45" stop-color="#518b70"/>
+   <stop offset="1" stop-color="#174d50"/>
+  </linearGradient>
+  <filter id="glow">
+   <feGaussianBlur stdDeviation="5" result="blur"/>
+   <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="shadow">
+   <feGaussianBlur stdDeviation="3"/>
+  </filter>
+ </defs>
+
+ <rect width="1200" height="820" fill="url(#water)"/>
+
+ <!-- Ocean currents -->
+ <g fill="none" stroke="#78b8c7" opacity=".10" stroke-width="2">
+  <path d="M0 180 Q200 120 400 180 T800 180 T1200 160"/>
+  <path d="M0 360 Q220 300 450 360 T900 350 T1200 370"/>
+  <path d="M0 590 Q250 530 500 590 T1000 570 T1200 600"/>
+  <path d="M0 700 Q250 660 500 700 T1000 680 T1200 710"/>
+ </g>
+
+ <!-- Decorative clouds -->
+ <g fill="#a7d0d9" opacity=".10">
+  <ellipse cx="150" cy="65" rx="110" ry="18"/>
+  <ellipse cx="900" cy="70" rx="140" ry="23"/>
+  <ellipse cx="600" cy="635" rx="150" ry="17"/>
+  <ellipse cx="1080" cy="420" rx="100" ry="18"/>
+ </g>
+
+ <g id="route"></g>
+ <g id="islands"></g>
+ <g id="heavens"></g>
+ <g id="planes"></g>
+</svg>
+
+<div class="legend">
+ <span><i class="dot" style="background:#55c7ff"></i>Group 1</span>
+ <span><i class="dot" style="background:#f2c45e"></i>Group 2</span>
+ <span><i class="dot" style="background:#b99aff"></i>Group 3</span>
+ <span><i class="dot" style="background:#65d69b"></i>Group 4</span>
+</div>
+
+<button class="control" onclick="document.getElementById('settings').showModal()">UPDATE JOURNEY</button>
+
+<dialog id="settings">
+ <h2>Journey Controls</h2>
+ <p>Record each Sabbath's offering. Each group moves independently. Meeting the goal advances one island; missing it advances halfway.</p>
+
+ <div class="field">
+  <label>Current Sabbath (1–52)</label>
+  <input id="sabbath" type="number" min="1" max="52" value="1">
+ </div>
+ <div class="field">
+  <label>Starting offering goal (₱)</label>
+  <input id="baseGoal" type="number" min="0" value="500">
+ </div>
+ <div class="field">
+  <label>Increase every Sabbath (₱)</label>
+  <input id="increment" type="number" min="0" value="200">
+ </div>
+ <div id="groupControls"></div>
+ <div class="actions">
+  <button onclick="updateJourney()">SAVE JOURNEY</button>
+  <button class="close" onclick="document.getElementById('settings').close()">CLOSE</button>
+ </div>
+ <div id="message"></div>
+</dialog>
 
 <script>
-const monthNames = [
-  "January","February","March","April","May","June",
-  "July","August","September","October","November","December"
-];
+const NS="http://www.w3.org/2000/svg";
+const colors=["#55c7ff","#f2c45e","#b99aff","#65d69b"];
+const names=["Group 1","Group 2","Group 3","Group 4"];
+const months=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 
-const destinations = [
-  {name:"January Island",x:110,y:480},
-  {name:"February Island",x:235,y:420},
-  {name:"March Island",x:355,y:330},
-  {name:"April Island",x:485,y:278},
-  {name:"May Island",x:630,y:190},
-  {name:"June Island",x:765,y:155},
-  {name:"July Island",x:860,y:295},
-  {name:"August Island",x:785,y:435},
-  {name:"September Island",x:635,y:525},
-  {name:"First Heaven",x:380,y:550},
-  {name:"Second Heaven",x:270,y:190},
-  {name:"Third Heaven",x:100,y:100}
-];
-
-const defaultGroups = [
-  {name:"GROUP 1",amount:0,missed:false,color:"#55C7FF",progress:0,lastMonth:0},
-  {name:"GROUP 2",amount:0,missed:false,color:"#F2C45E",progress:0,lastMonth:0},
-  {name:"GROUP 3",amount:0,missed:false,color:"#B99AFF",progress:0,lastMonth:0},
-  {name:"GROUP 4",amount:0,missed:false,color:"#65D69B",progress:0,lastMonth:0}
-];
-
-let mission = {
-  month:1,
-  base:500,
-  increment:200,
-  groups:defaultGroups.map(g=>({...g}))
+const svg=(tag,attrs,parent)=>{
+ const el=document.createElementNS(NS,tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ parent.appendChild(el);return el;
 };
 
-function peso(value) {
-  return "₱" + Number(value || 0).toLocaleString("en-PH");
+const positions=[];
+for(let row=0;row<4;row++){
+ for(let col=0;col<13;col++){
+  const actualCol=row%2===0?col:12-col;
+  positions.push({
+   x:95+actualCol*84.2,
+   y:135+row*137+(actualCol%2===0?0:14)
+  });
+ }
 }
 
-function currentTarget() {
-  return mission.base + (mission.month - 1) * mission.increment;
+const heavenPositions=[
+ {x:260,y:730},{x:600,y:730},{x:940,y:730}
+];
+const routePoints=[...positions,...heavenPositions];
+
+function pathString(points){
+ return points.map((p,i)=>(i?"L":"M")+p.x+","+p.y).join(" ");
 }
 
-function safe(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+svg("path",{
+ d:pathString(routePoints),
+ fill:"none",stroke:"#f0d397", "stroke-width":"2",
+ "stroke-dasharray":"5 8",opacity:".55"
+},document.getElementById("route"));
+
+const islands=document.getElementById("islands");
+positions.forEach((p,i)=>{
+ const g=svg("g",{transform:`translate(${p.x} ${p.y})`},islands);
+ svg("ellipse",{cx:0,cy:7,rx:29,ry:15,fill:"#020d18",opacity:".3"},g);
+ svg("path",{
+  d:"M-29 3 Q-25 -12 -10 -13 Q4 -23 17 -10 Q34 -4 27 9 Q10 19 -13 14 Q-30 13 -29 3Z",
+  fill:"url(#land)",stroke:"#b1c99a","stroke-width":"1.3"
+ },g);
+ // Palm tree
+ svg("path",{d:"M-2 -8 Q-1 -19 2 -23",stroke:"#493e2d","stroke-width":"2.4",fill:"none"},g);
+ svg("path",{d:"M2 -23 Q-11 -30 -14 -23 Q-6 -25 2 -22 Q-5 -35 3 -33 Q4 -28 3 -22 Q11 -33 15 -27 Q11 -24 3 -21",fill:"#91b77c"},g);
+ const n=svg("text",{x:0,y:37,"text-anchor":"middle",fill:"#f4e6bd","font-size":"10","font-family":"Cinzel","font-weight":"bold"},g);
+ n.textContent=String(i+1).padStart(2,"0");
+ const label=svg("text",{x:0,y:49,"text-anchor":"middle",fill:"#c7d8d0","font-size":"7","font-family":"Poppins"},g);
+ label.textContent="SABBATH";
+});
+
+const heavenGroup=document.getElementById("heavens");
+const heavenNames=["FIRST HEAVEN","SECOND HEAVEN","THIRD HEAVEN"];
+const heavenSub=["THE ATMOSPHERE","THE UNIVERSE","GOD'S DWELLING PLACE"];
+heavenPositions.forEach((p,i)=>{
+ const g=svg("g",{transform:`translate(${p.x} ${p.y})`},heavenGroup);
+ svg("circle",{r:39,fill:"#f4d995",opacity:".12",filter:"url(#glow)"},g);
+ svg("circle",{r:28,fill:"#152e4d",stroke:"#f0d397","stroke-width":"2"},g);
+ svg("circle",{r:21,fill:"none",stroke:"#f0d397","stroke-width":".7",opacity:".7"},g);
+ const star=svg("path",{d:"M0 -13 L3 -3 L13 0 L3 3 L0 13 L-3 3 L-13 0 L-3 -3Z",fill:"#f5dba0"},g);
+ const t=svg("text",{x:0,y:56,"text-anchor":"middle",fill:"#f5dba0","font-size":"11","font-family":"Cinzel","font-weight":"bold"},g);
+ t.textContent=heavenNames[i];
+ const s=svg("text",{x:0,y:69,"text-anchor":"middle",fill:"#c8d8e7","font-size":"8","font-family":"Poppins"},g);
+ s.textContent=heavenSub[i];
+});
+
+const planeLayer=document.getElementById("planes");
+const planes=[];
+const planePath="M0 -23 L4 -5 L19 5 L19 10 L4 5 L3 17 L9 22 L9 25 L0 22 L-9 25 L-9 22 L-3 17 L-4 5 L-19 10 L-19 5 L-4 -5 Z";
+
+function createPlane(i){
+ const g=svg("g",{},planeLayer);
+ svg("path",{d:planePath,fill:colors[i],stroke:"#ffffff","stroke-width":".8"},g);
+ svg("circle",{cx:0,cy:0,r:27,fill:colors[i],opacity:".12"},g).setAttribute("filter","url(#glow)");
+ const label=svg("text",{x:0,y:39,"text-anchor":"middle",fill:colors[i],"font-size":"10","font-family":"Poppins","font-weight":"bold"},g);
+ label.textContent=names[i];
+ planes.push(g);
+}
+colors.forEach((_,i)=>createPlane(i));
+
+function pointAt(progress,groupIndex){
+ const max=55;
+ const v=Math.max(0,Math.min(max,progress));
+ const index=Math.min(Math.floor(v),max-1);
+ const fraction=v-index;
+ const a=routePoints[index],b=routePoints[index+1];
+ let x=a.x+(b.x-a.x)*fraction;
+ let y=a.y+(b.y-a.y)*fraction;
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const length=Math.hypot(dx,dy)||1;
+ const offset=(groupIndex-1.5)*7;
+ x+=(-dy/length)*offset;
+ y+=(dx/length)*offset;
+ const angle=Math.atan2(dx,-dy)*180/Math.PI;
+ return {x,y,angle};
 }
 
-function loadMission() {
-  try {
-    const saved = localStorage.getItem("missionToHeaven");
-    if (saved) {
-      const data = JSON.parse(saved);
-      if (data && Array.isArray(data.groups) && data.groups.length === 4) {
-        mission = {...mission,...data};
-      }
-    }
-  } catch(error) {
-    console.error("Could not load saved data",error);
+function drawPlanes(){
+ planes.forEach((plane,i)=>{
+  const p=pointAt(data.groups[i].progress,i);
+  plane.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${p.angle})`);
+ });
+}
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("missionToHeavenMap"))||null;
+}catch(e){data=null}
+if(!data){
+ data={
+  groups:colors.map(()=>({progress:0,lastSabbath:0}))
+ };
+}
+data.groups=data.groups||colors.map(()=>({progress:0,lastSabbath:0}));
+data.groups.forEach(g=>{
+ g.progress=Number(g.progress)||0;
+ g.lastSabbath=Number(g.lastSabbath)||0;
+});
+drawPlanes();
+
+const groupControls=document.getElementById("groupControls");
+colors.forEach((color,i)=>{
+ const box=document.createElement("div");
+ box.className="group";
+ box.innerHTML=`
+  <h3 style="color:${color}">${names[i]}</h3>
+  <label>Offering collected (₱)</label>
+  <input type="number" min="0" id="amount${i}" value="0">
+  <label><input type="checkbox" id="missed${i}" style="width:auto"> Mark as missed goal</label>
+  <label>Current progress: <span id="progress${i}">${data.groups[i].progress.toFixed(1)}</span> / 55</label>
+ `;
+ groupControls.appendChild(box);
+});
+
+function updateJourney(){
+ const sabbath=Number(document.getElementById("sabbath").value);
+ const base=Number(document.getElementById("baseGoal").value);
+ const increment=Number(document.getElementById("increment").value);
+ const message=document.getElementById("message");
+
+ if(!Number.isInteger(sabbath)||sabbath<1||sabbath>52){
+  message.textContent="Please enter a Sabbath number from 1 to 52.";return;
+ }
+ if(base<0||increment<0){
+  message.textContent="Please enter valid offering goals.";return;
+ }
+ const target=base+(sabbath-1)*increment;
+ let updated=0;
+
+ data.groups.forEach((group,i)=>{
+  if(group.lastSabbath>=sabbath)return;
+  const amount=Number(document.getElementById("amount"+i).value)||0;
+  const missed=document.getElementById("missed"+i).checked;
+  if(missed||amount<target){
+   group.progress=Math.min(55,group.progress+.5);
+  }else{
+   group.progress=Math.min(55,group.progress+1);
   }
+  group.lastSabbath=sabbath;
+  updated++;
+ });
+
+ localStorage.setItem("missionToHeavenMap",JSON.stringify(data));
+ drawPlanes();
+ data.groups.forEach((g,i)=>{
+  document.getElementById("progress"+i).textContent=g.progress.toFixed(1);
+ });
+ message.textContent=updated
+  ?`Saved! Weekly target: ₱${target.toLocaleString("en-PH")}. ${updated} group(s) updated.`
+  :"These groups have already been recorded for this Sabbath.";
 }
-
-function saveMission() {
-  localStorage.setItem("missionToHeaven",JSON.stringify(mission));
-}
-
-function render() {
-  document.getElementById("monthDisplay").textContent =
-    monthNames[mission.month-1].toUpperCase();
-
-  document.getElementById("targetDisplay").textContent =
-    peso(currentTarget());
-
-  const total = mission.groups.reduce(
-    (sum,g)=>sum+Number(g.amount||0),0
-  );
-
-  document.getElementById("totalDisplay").textContent = peso(total);
-
-  const cards = document.getElementById("groupCards");
-  cards.innerHTML = "";
-
-  mission.groups.forEach(g => {
-    const amount = Number(g.amount)||0;
-    const goal = currentTarget();
-    const percent = goal > 0 ? Math.min(100,amount/goal*100) : 100;
-    const position = Math.min(11,Math.floor(g.progress));
-    const destination = destinations[position];
-
-    cards.innerHTML += `
-      <article class="group-card" style="--c:${g.color}">
-        <div class="group-name">${safe(g.name)}</div>
-        <div class="status">AIRPLANE · ${safe(g.color)}</div>
-        <div class="amount">${peso(amount)}</div>
-        <div class="muted">Monthly goal: ${peso(goal)}</div>
-        <div class="progress">
-          <div style="width:${percent}%;background:${g.color}"></div>
-        </div>
-        <p class="muted">${Math.round(percent)}% of this month's goal</p>
-        <p class="muted">Current destination: ${safe(destination.name)}</p>
-      </article>
-    `;
-  });
-
-  renderInputs();
-  renderPlanes();
-}
-
-function renderInputs() {
-  document.getElementById("monthInput").value = mission.month;
-  document.getElementById("baseInput").value = mission.base;
-  document.getElementById("incrementInput").value = mission.increment;
-
-  const area = document.getElementById("groupInputs");
-  area.innerHTML = "";
-
-  mission.groups.forEach((g,i) => {
-    area.innerHTML += `
-      <div class="group-input">
-        <strong style="color:${g.color}">${safe(g.name)}</strong>
-
-        <div class="field">
-          <label>GROUP NAME</label>
-          <input id="name${i}" value="${safe(g.name)}">
-        </div>
-
-        <div class="field">
-          <label>OFFERING AMOUNT (₱)</label>
-          <input id="amount${i}" type="number" min="0" value="${Number(g.amount)||0}">
-        </div>
-
-        <label class="check">
-          <input id="missed${i}" type="checkbox" ${g.missed?"checked":""}>
-          Mark as missed goal (advance halfway)
-        </label>
-      </div>
-    `;
-  });
-}
-
-/* Build a recognizable airplane graphic.
-   The airplane nose points upward; its rotation follows the route. */
-function airplaneSVG(color) {
-  return `
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <path d="
-        M48 5
-        Q54 3 57 17
-        L62 42
-        L91 56
-        Q96 60 92 64
-        L61 59
-        L56 79
-        L70 88
-        L68 94
-        L49 85
-        L31 94
-        L29 88
-        L43 79
-        L38 59
-        L8 64
-        Q4 60 9 56
-        L38 42
-        L43 17
-        Q45 7 48 5Z"
-        fill="${color}"
-        stroke="#ffffff"
-        stroke-width="2"
-        stroke-linejoin="round"/>
-      <path d="M48 15 L48 78" stroke="#ffffff" stroke-width="2" opacity=".45"/>
-      <path d="M45 38 L54 38" stroke="#ffffff" stroke-width="2" opacity=".7"/>
-    </svg>
-  `;
-}
-
-function renderPlanes() {
-  const canvas = document.getElementById("mapCanvas");
-  canvas.querySelectorAll(".plane").forEach(p=>p.remove());
-
-  const legend = document.getElementById("mapLegend");
-  legend.innerHTML = "";
-
-  mission.groups.forEach((g,i) => {
-    const progress = Math.max(0,Math.min(11,Number(g.progress)||0));
-    const index = Math.min(10,Math.floor(progress));
-    const fraction = progress >= 11 ? 0 : progress-index;
-
-    const a = destinations[index];
-    const b = destinations[Math.min(index+1,11)];
-
-    const x = a.x + (b.x-a.x)*fraction;
-    const y = a.y + (b.y-a.y)*fraction;
-
-    const angle = Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI + 90;
-
-    // Small offsets keep the four airplanes visible when together.
-    const offsets = [
-      {x:-13,y:-12},
-      {x:13,y:-12},
-      {x:-13,y:12},
-      {x:13,y:12}
-    ];
-    const offset = offsets[i];
-
-    const plane = document.createElement("div");
-    plane.className = "plane";
-    plane.style.setProperty("--c",g.color);
-    plane.style.left = ((x+offset.x)/1000*100)+"%";
-    plane.style.top = ((y+offset.y)/650*100)+"%";
-    plane.style.transform =
-      `translate(-50%,-50%) rotate(${angle}deg)`;
-
-    plane.innerHTML = airplaneSVG(g.color) +
-      `<span class="plane-label">${safe(g.name)}</span>`;
-
-    canvas.appendChild(plane);
-
-    legend.innerHTML += `
-      <div class="legend-item">
-        <span class="legend-dot" style="background:${g.color}"></span>
-        <span>${safe(g.name)}</span>
-      </div>
-    `;
-  });
-
-  destinations.forEach((destination,i) => {
-    const marker = document.querySelector(`#stop${i} .marker, #stop${i} .heaven-marker`);
-    if (!marker) return;
-
-    const reached = mission.groups.some(g=>g.progress>=i+1);
-    marker.classList.toggle("reached",reached);
-  });
-}
-
-function updateMission() {
-  const newMonth = Math.max(1,Math.min(12,
-    Number(document.getElementById("monthInput").value)||1
-  ));
-
-  const newBase = Math.max(0,
-    Number(document.getElementById("baseInput").value)||0
-  );
-
-  const newIncrement = Math.max(0,
-    Number(document.getElementById("incrementInput").value)||0
-  );
-
-  mission.base = newBase;
-  mission.increment = newIncrement;
-  mission.month = newMonth;
-
-  const goal = currentTarget();
-
-  mission.groups.forEach((g,i) => {
-    g.name = document.getElementById("name"+i).value.trim() || "GROUP "+(i+1);
-    g.amount = Math.max(0,Number(document.getElementById("amount"+i).value)||0);
-    g.missed = document.getElementById("missed"+i).checked;
-
-    // A group can advance only once for each month.
-    if (newMonth > Number(g.lastMonth||0)) {
-      if (g.amount >= goal) {
-        g.progress = Math.min(11,Number(g.progress||0)+1);
-      } else if (g.missed) {
-        g.progress = Math.min(11,Number(g.progress||0)+0.5);
-      }
-      g.lastMonth = newMonth;
-    }
-  });
-
-  saveMission();
-  render();
-
-  document.getElementById("saveMessage").textContent =
-    "Mission updated. Your results have been saved on this device.";
-
-  if (document.getElementById("mapScreen").style.display==="block") {
-    renderPlanes();
-  }
-}
-
-function openMap() {
-  document.getElementById("mapScreen").style.display = "block";
-  document.body.style.overflow = "hidden";
-  renderPlanes();
-}
-
-function closeMap() {
-  document.getElementById("mapScreen").style.display = "none";
-  document.body.style.overflow = "";
-}
-
-function resetMission() {
-  if (!confirm("Reset all groups' offerings and journey progress?")) return;
-
-  mission = {
-    month:1,
-    base:500,
-    increment:200,
-    groups:defaultGroups.map(g=>({...g}))
-  };
-
-  saveMission();
-  render();
-
-  document.getElementById("saveMessage").textContent =
-    "Mission data has been reset.";
-}
-
-loadMission();
-render();
 </script>
-
 </body>
 </html>
