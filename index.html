@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission to Heaven | Sabbath School Journey</title>
+<style>
+:root{--bg:#071126;--panel:#101f3d;--line:#29436c;--text:#f4f7ff;--muted:#aab9d4;--gold:#ffd477;--blue:#7ed7ff}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 0%,#193967 0%,#0a1730 48%,#050b18 100%);min-height:100vh}
+header{text-align:center;padding:34px 18px 18px}header .eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.7rem);margin:8px 0 4px;letter-spacing:.02em}header p{color:var(--muted);margin:0}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.status{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0 22px}
+.pill{background:#122648;border:1px solid var(--line);padding:9px 14px;border-radius:999px;color:#dce8ff;font-size:.9rem}
+.pill strong{color:var(--gold)}
+.map{position:relative;overflow:hidden;border:1px solid #29436c;border-radius:24px;padding:22px;background:linear-gradient(145deg,rgba(17,42,79,.96),rgba(6,16,35,.98));box-shadow:0 18px 50px #0006}
+.stars{position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,white 50%,transparent 60%),radial-gradient(1px 1px at 78% 28%,white 50%,transparent 60%),radial-gradient(2px 2px at 44% 78%,white 50%,transparent 60%),radial-gradient(1px 1px at 91% 83%,white 50%,transparent 60%),radial-gradient(1px 1px at 25% 60%,white 50%,transparent 60%)}
+.routehead{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.routehead h2{font-size:1.05rem;margin:0}.destination{color:var(--gold);font-weight:700}
+.planetrow{position:relative;display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px;color:#dce8ff}
+.planet{display:flex;align-items:center;gap:8px;font-size:.85rem}.planet .orb{font-size:2rem}
+.planet:last-child{text-align:right;justify-content:flex-end}
+.tracks{position:relative;display:grid;gap:18px}
+.track{position:relative;background:#0a1730b8;border:1px solid #233d65;border-radius:16px;padding:14px}
+.tracktop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.teamname{font-weight:750}.pct{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700}
+.rail{height:13px;background:#1b3153;border-radius:99px;position:relative}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#56b9f2,#ffe08a);width:0%;transition:width .35s}
+.ship{position:absolute;top:50%;left:0%;transform:translate(-50%,-58%);font-size:1.7rem;filter:drop-shadow(0 3px 5px #0009);transition:left .35s;white-space:nowrap}
+.trackbottom{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem;margin-top:10px}
+.admin{margin-top:22px;background:#0d1b35;border:1px solid var(--line);border-radius:22px;padding:20px}
+.admin h2{margin:0 0 4px;font-size:1.25rem}.hint{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:6px}.field label{font-size:.82rem;color:#c6d5ef}
+input[type=number],input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #35517b;background:#07142a;color:white;font:inherit}
+.teamedit{border:1px solid #29436c;border-radius:14px;padding:14px;margin-top:14px}
+.teamedit h3{margin:0 0 10px;font-size:1rem}
+.teamgrid{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end}
+.check{display:flex;align-items:center;gap:7px;color:#dce8ff;font-size:.83rem;min-height:42px}
+button{margin-top:14px;background:var(--gold);color:#17233b;border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:.92rem;cursor:pointer}
+button.secondary{background:#20395f;color:#eaf2ff;border:1px solid #3b5b87;margin-left:8px}
+.note{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:14px}
+footer{text-align:center;color:#8fa4c7;font-size:.78rem;padding:24px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}.teamgrid{grid-template-columns:1fr 1fr}.check{grid-column:1/-1}.map{padding:15px}.track{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Sabbath School • A journey of faith</div>
+  <h1>MISSION TO HEAVEN</h1>
+  <p>Every Sabbath brings us one step closer.</p>
+</header>
+<main class="wrap">
+  <div class="status">
+    <div class="pill">Current Sabbath: <strong id="weekLabel">1</strong></div>
+    <div class="pill">This Sabbath's goal: <strong id="goalLabel">₱500</strong> per group</div>
+    <div class="pill">Journey: <strong>Earth → Heaven</strong></div>
+  </div>
+  <section class="map">
+    <div class="stars"></div>
+    <div class="routehead"><h2>LIVE SPACE JOURNEY</h2><div class="destination">DESTINATION: HEAVEN ✨</div></div>
+    <div class="planetrow">
+      <div class="planet"><span class="orb">🌍</span><span>EARTH<br><small>Starting point</small></span></div>
+      <div class="planet"><span>NEW JERUSALEM<br><small>Our destination</small></span><span class="orb">🌟</span></div>
+    </div>
+    <div class="tracks" id="tracks"></div>
+  </section>
+
+  <section class="admin">
+    <h2>Mission Control</h2>
+    <p class="hint">Update this after the Sabbath offering. Changes are saved on this device.</p>
+    <div class="controls">
+      <div class="field"><label for="week">Sabbath number</label><input id="week" type="number" min="1" max="52" value="1"></div>
+      <div class="field"><label for="baseGoal">First Sabbath goal (₱)</label><input id="baseGoal" type="number" min="0" value="500"></div>
+      <div class="field"><label for="increase">Increase each Sabbath (₱)</label><input id="increase" type="number" min="0" value="200"></div>
+    </div>
+    <div id="editors"></div>
+    <button id="save">Save mission update</button><button class="secondary" id="reset" type="button">Reset sample data</button>
+    <p class="note">Rule used: the goal is ₱500 on Sabbath 1, then increases by ₱200 each Sabbath. A group that misses its goal advances halfway through that Sabbath's segment. Otherwise, its progress is based on the amount entered, capped at 100%. This starter version saves in this browser only; it does not yet sync to other phones or computers.</p>
+  </section>
+</main>
+<footer>“Let us press toward the mark.” • Philippians 3:14</footer>
+<script>
+const defaults = {
+  week:1, baseGoal:500, increase:200,
+  teams:[
+    {name:"Group 1",amount:0,missed:false},
+    {name:"Group 2",amount:0,missed:false},
+    {name:"Group 3",amount:0,missed:false},
+    {name:"Group 4",amount:0,missed:false}
+  ]
+};
+let data;
+try { data = JSON.parse(localStorage.getItem("missionToHeaven")) || structuredClone(defaults); }
+catch(e) { data = JSON.parse(JSON.stringify(defaults)); }
+const peso = n => "₱" + Number(n||0).toLocaleString("en-PH");
+function goal(){return Math.max(0,Number(data.baseGoal)||0)+(Math.max(1,Number(data.week)||1)-1)*Math.max(0,Number(data.increase)||0)}
+function progress(team){
+  if(team.missed) return .5;
+  const g=goal(); return g<=0?1:Math.min(1,Math.max(0,Number(team.amount)||0)/g);
+}
+function render(){
+  document.getElementById("weekLabel").textContent=data.week;
+  document.getElementById("goalLabel").textContent=peso(goal());
+  document.getElementById("week").value=data.week;
+  document.getElementById("baseGoal").value=data.baseGoal;
+  document.getElementById("increase").value=data.increase;
+  document.getElementById("tracks").innerHTML=data.teams.map((t,i)=>{
+    const p=progress(t), journey=Math.min(100,((Math.max(1,data.week)-1+p)/52)*100);
+    return `<div class="track"><div class="tracktop"><span class="teamname">${escapeHtml(t.name)}</span><span class="pct">${Math.round(p*100)}% this Sabbath</span></div><div class="rail"><div class="fill" style="width:${journey}%"></div><div class="ship" style="left:${journey}%">🚀</div></div><div class="trackbottom"><span>${peso(t.amount)} contributed</span><span>${t.missed?"Halfway progress applied":Math.round(journey)+"% of journey"}</span></div></div>`;
+  }).join("");
+  document.getElementById("editors").innerHTML=data.teams.map((t,i)=>`
+    <div class="teamedit"><h3>Spaceship ${i+1}</h3><div class="teamgrid">
+      <div class="field"><label>Group name</label><input type="text" data-i="${i}" data-k="name" value="${escapeAttr(t.name)}"></div>
+      <div class="field"><label>Amount collected (₱)</label><input type="number" min="0" data-i="${i}" data-k="amount" value="${Number(t.amount)||0}"></div>
+      <label class="check"><input type="checkbox" data-i="${i}" data-k="missed" ${t.missed?"checked":""}> Missed this Sabbath's goal</label>
+    </div></div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+document.getElementById("save").addEventListener("click",()=>{
+  data.week=Math.max(1,Math.min(52,Number(document.getElementById("week").value)||1));
+  data.baseGoal=Math.max(0,Number(document.getElementById("baseGoal").value)||0);
+  data.increase=Math.max(0,Number(document.getElementById("increase").value)||0);
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const t=data.teams[Number(el.dataset.i)],k=el.dataset.k;
+    t[k]=k==="missed"?el.checked:k==="amount"?Math.max(0,Number(el.value)||0):el.value;
+  });
+  localStorage.setItem("missionToHeaven",JSON.stringify(data));render();
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  if(confirm("Reset all groups and settings to the sample data?")){
+    data=JSON.parse(JSON.stringify(defaults));localStorage.setItem("missionToHeaven",JSON.stringify(data));render();
+  }
+});
+render();
+</script>
+</body>
+</html>
