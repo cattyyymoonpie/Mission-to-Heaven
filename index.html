@@ -1,106 +1,502 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mission to Heaven | Sabbath School</title>
 <style>
-:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:#29445f;--text:#edf4fb;--muted:#9fb2c7;--gold:#e6c27a;--cyan:#83c9df;--green:#80c7a2;--red:#e6a09a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d2743 0%,#071426 48%,#050e1c 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{max-width:1180px;margin:auto;padding:34px 24px 22px;display:flex;justify-content:space-between;align-items:end;gap:20px}
-.brand small{color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.brand h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;letter-spacing:.035em;margin:8px 0}.brand p{color:var(--muted);margin:0}
-.header-tag{border:1px solid #3a5873;color:#c4d4e4;padding:9px 13px;border-radius:999px;font-size:.78rem;white-space:nowrap}
-main{max-width:1180px;margin:auto;padding:0 24px 38px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 18px}
-.metric,.panel{background:linear-gradient(145deg,rgba(17,43,68,.96),rgba(10,28,48,.96));border:1px solid var(--line);border-radius:16px}
-.metric{padding:15px 18px}.metric label{display:block;color:var(--muted);font-size:.77rem;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:1.45rem;margin-top:3px;color:var(--gold);font-variant-numeric:tabular-nums}
-.panel{padding:20px;margin-top:16px}.panel-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:17px}.panel h2{font-size:1.05rem;letter-spacing:.02em;margin:0}.sub{color:var(--muted);font-size:.84rem;margin:4px 0 0}
-.route{position:relative;overflow:hidden;background:linear-gradient(120deg,#102e4a,#0a1b32);border:1px solid #34516c;border-radius:14px;padding:20px;margin-bottom:16px}
-.route:before,.route:after{content:"";position:absolute;border:1px solid #274661;border-radius:50%;width:270px;height:270px;right:-80px;top:-190px;opacity:.5}.route:after{width:370px;height:370px;right:-130px;top:-235px}
-.route-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;gap:10px}.route-label{font-size:.73rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.destination{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.route-line{height:2px;background:linear-gradient(90deg,#5a9ab8,#d9bf82);margin:32px 7% 13px;position:relative}
-.route-line:before,.route-line:after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#9bd4e5;border:3px solid #173c59;transform:translateY(-50%);box-shadow:0 0 0 4px #83c9df22}
-.route-line:before{left:0}.route-line:after{right:0;background:var(--gold);box-shadow:0 0 0 4px #e6c27a22}
-.route-points{display:flex;justify-content:space-between;color:#c3d2df;font-size:.76rem}.route-points span:last-child{text-align:right}
-.group-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.group{background:#091a2d;border:1px solid #29445f;border-radius:13px;padding:16px;min-width:0}
-.group-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.group h3{font-size:.98rem;margin:0}.status{font-size:.72rem;border-radius:999px;padding:5px 9px;border:1px solid #42627c;color:#c9d9e7;white-space:nowrap}.status.good{color:var(--green);border-color:#3e725d}.status.mid{color:var(--gold);border-color:#78643e}.status.low{color:var(--red);border-color:#704a4a}
-.progress-wrap{position:relative;margin:21px 0 12px;padding-top:12px}
-.progress{height:8px;border-radius:99px;background:#203a54;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#5eabc9,#e6c27a);border-radius:99px;transition:width .25s}
-.flight-marker{position:absolute;top:0;left:0;transform:translateX(-50%);transition:left .25s;filter:drop-shadow(0 2px 5px #0008)}
-.flight-marker svg{width:28px;height:28px;display:block}
-.group-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.78rem}.group-meta strong{color:#eaf2f8;font-weight:650}
-.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.field label{display:block;color:#b8c9d9;font-size:.78rem;margin-bottom:6px}
-input{width:100%;background:#071629;color:var(--text);border:1px solid #36536e;border-radius:9px;padding:10px 11px;font:inherit;outline:none}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #83c9df20}
-.team-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.input-card{padding:13px;background:#0a1b2e;border:1px solid #29445f;border-radius:12px}.input-card h3{margin:0 0 10px;font-size:.9rem}
-.checkline{display:flex;gap:8px;align-items:center;margin-top:9px;color:var(--muted);font-size:.78rem}.checkline input{width:auto;accent-color:var(--gold)}
-.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-button{border:0;border-radius:9px;background:var(--gold);color:#16283a;padding:11px 16px;font-weight:750;cursor:pointer;font:inherit;font-size:.87rem}
-button.secondary{background:#1a3550;color:#dce8f2;border:1px solid #3a5873}
-#saveState{font-size:.78rem;color:var(--green)}
-.explain{font-size:.78rem;color:var(--muted);line-height:1.6;margin:14px 0 0}
-footer{text-align:center;color:#718ba5;font-size:.75rem;padding:8px 24px 28px}
-@media(max-width:720px){header{align-items:start;flex-direction:column;padding-top:26px}.summary{grid-template-columns:1fr 1fr}.summary .metric:last-child{grid-column:1/-1}.group-list{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.team-inputs{grid-template-columns:1fr}main{padding:0 14px 30px}.panel{padding:15px}}
+:root {
+  --gold:#e8c77a;
+  --navy:#050b1b;
+  --panel:rgba(12,24,48,.82);
+  --muted:#9aabc5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#f5f7ff;
+  background:#030714;
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  padding:25px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #26334b;
+  background:rgba(4,10,25,.9);
+}
+.brand{font-size:13px;letter-spacing:4px;color:var(--gold)}
+header span{font-size:12px;color:var(--muted)}
+main{max-width:1250px;margin:auto;padding:35px 22px}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(36px,6vw,66px);
+  font-weight:400;
+  text-align:center;
+  margin:15px 0;
+  letter-spacing:2px;
+}
+.subtitle{text-align:center;color:#aab8d0;letter-spacing:3px;font-size:11px}
+.hero{
+  position:relative;
+  min-height:560px;
+  overflow:hidden;
+  border:1px solid #263753;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 50% 65%,#152b53 0%,#09152f 38%,#030817 75%);
+  margin-top:30px;
+}
+.stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%,white 99%,transparent),
+    radial-gradient(2px 2px at 25% 38%,#b9d8ff 99%,transparent),
+    radial-gradient(1px 1px at 70% 20%,white 99%,transparent),
+    radial-gradient(1px 1px at 85% 60%,white 99%,transparent),
+    radial-gradient(2px 2px at 55% 10%,#d9e8ff 99%,transparent),
+    radial-gradient(1px 1px at 40% 75%,white 99%,transparent),
+    radial-gradient(1px 1px at 93% 30%,white 99%,transparent);
+  background-size:300px 250px;
+  opacity:.8;
+}
+.earth{
+  position:absolute;
+  width:min(76vw,650px);
+  height:min(76vw,650px);
+  min-width:340px;
+  min-height:340px;
+  left:50%;top:54%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 35% 32%,rgba(255,255,255,.45),transparent 12%),
+    radial-gradient(ellipse at 35% 40%,#4e9bc5 0%,#17618f 30%,#08294f 65%,#020d27 100%);
+  box-shadow:
+    0 0 25px #5bb8ff,
+    0 0 75px rgba(40,145,255,.55),
+    inset -45px -25px 75px #01091e,
+    inset 12px 8px 30px rgba(255,255,255,.3);
+}
+.earth:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 28% 34%,#779c65 0 5%,transparent 6%),
+    radial-gradient(ellipse at 39% 44%,#7eaa72 0 8%,transparent 9%),
+    radial-gradient(ellipse at 58% 35%,#719b65 0 7%,transparent 8%),
+    radial-gradient(ellipse at 67% 55%,#85a96e 0 9%,transparent 10%),
+    radial-gradient(ellipse at 45% 68%,#638d61 0 6%,transparent 7%),
+    radial-gradient(ellipse at 75% 28%,#668d60 0 5%,transparent 6%);
+  filter:blur(8px);
+  opacity:.85;
+}
+.earth:after{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:50%;
+  background:linear-gradient(110deg,transparent 35%,rgba(0,0,0,.65) 90%);
+}
+.atmosphere{
+  position:absolute;
+  width:min(82vw,700px);
+  height:min(82vw,700px);
+  min-width:365px;min-height:365px;
+  left:50%;top:54%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:2px solid rgba(94,185,255,.3);
+  box-shadow:0 0 35px rgba(59,164,255,.4);
+}
+.orbit{
+  position:absolute;
+  width:90%;height:65%;
+  left:5%;top:21%;
+  border:1px solid rgba(232,199,122,.45);
+  border-radius:50%;
+  transform:rotate(-18deg);
+  box-shadow:0 0 15px rgba(232,199,122,.12);
+}
+.ship{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  transform:translate(-50%,-50%);
+  transition:left 1.3s ease,top 1.3s ease;
+}
+.ship-icon{
+  width:35px;height:35px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#111f3b;
+  border:2px solid var(--ship-color);
+  box-shadow:0 0 18px var(--ship-color);
+}
+.ship-icon svg{width:20px;height:20px;fill:var(--ship-color)}
+.ship-label{
+  font-size:10px;
+  letter-spacing:1px;
+  white-space:nowrap;
+  padding:5px 8px;
+  background:rgba(3,8,20,.85);
+  border:1px solid var(--ship-color);
+  border-radius:4px;
+}
+.hero-caption{
+  position:absolute;
+  bottom:22px;left:0;right:0;
+  text-align:center;
+  z-index:6;
+  color:#c7d3e8;
+  font-size:11px;
+  letter-spacing:3px;
+}
+.section-title{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  margin:38px 0 16px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat,.group-card,.host{
+  background:var(--panel);
+  border:1px solid #263753;
+  border-radius:12px;
+  padding:20px;
+}
+.stat small{color:var(--muted);letter-spacing:2px;font-size:10px}
+.stat strong{display:block;font-size:26px;margin-top:10px;color:var(--gold)}
+.groups{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.group-card{position:relative;overflow:hidden}
+.group-top{display:flex;justify-content:space-between;gap:10px}
+.group-name{font-size:17px;font-family:Georgia,serif}
+.group-status{font-size:10px;color:var(--muted);letter-spacing:1px}
+.group-amount{font-size:25px;margin:20px 0 5px}
+.group-target{font-size:11px;color:var(--muted)}
+.progress{
+  height:7px;background:#202d46;border-radius:20px;overflow:hidden;margin-top:15px
+}
+.progress div{height:100%;border-radius:20px;transition:width .5s}
+.group-card .color-line{
+  position:absolute;left:0;top:0;bottom:0;width:3px
+}
+.host{margin-top:30px}
+.host h2{font-family:Georgia,serif;font-weight:400}
+.host-note{color:var(--muted);font-size:12px;line-height:1.6}
+.host-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:11px;color:var(--muted)}
+input,select{
+  width:100%;padding:12px;
+  color:white;background:#071127;
+  border:1px solid #344563;border-radius:6px;
+  font-size:14px;
+}
+.group-input{
+  border:1px solid #293a56;
+  padding:14px;border-radius:8px;
+  margin-top:12px;
+}
+.group-input h3{font-size:13px;margin:0 0 12px}
+.group-input .field{margin-top:10px}
+.check{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.check input{width:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{
+  padding:12px 18px;
+  border:1px solid var(--gold);
+  border-radius:5px;
+  background:var(--gold);
+  color:#10182b;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{background:transparent;color:var(--gold)}
+footer{
+  text-align:center;padding:40px 15px;
+  color:#8190a8;font-size:10px;letter-spacing:2px;
+}
+@media(max-width:650px){
+  header{padding:18px 5%}
+  header span{display:none}
+  main{padding:25px 14px}
+  .hero{min-height:430px}
+  .stats,.groups,.host-grid{grid-template-columns:1fr}
+  .stat{padding:15px}
+  .stat strong{font-size:22px}
+  .ship-label{font-size:8px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><small>Sabbath School • Annual journey</small><h1>MISSION TO HEAVEN</h1><p>A shared journey of faith, commitment and progress.</p></div>
- <div class="header-tag">MISSION CONTROL / LIVE VIEW</div>
+  <div class="brand">MISSION TO HEAVEN</div>
+  <span>SABBATH SCHOOL OFFERING JOURNEY</span>
 </header>
+
 <main>
- <section class="summary">
-  <div class="metric"><label>Current Sabbath</label><strong id="weekSummary">01</strong></div>
-  <div class="metric"><label>Weekly target per group</label><strong id="goalSummary">₱500</strong></div>
-  <div class="metric"><label>Groups on target</label><strong id="onTargetSummary">0 / 4</strong></div>
- </section>
- <section class="panel">
-  <div class="panel-heading"><div><h2>FLIGHT TRACKER</h2><p class="sub">Each spacecraft advances according to its group's weekly contribution.</p></div><span class="destination">Destination: Heaven</span></div>
-  <div class="route">
-   <div class="route-top"><span class="route-label">Journey route</span><span class="route-label">52-Sabbath mission</span></div>
-   <div class="route-line"></div>
-   <div class="route-points"><span>EARTH<br>Departure</span><span>NEW JERUSALEM<br>Destination</span></div>
-  </div>
-  <div class="group-list" id="groups"></div>
- </section>
- <section class="panel">
-  <div class="panel-heading"><div><h2>HOST CONTROL PANEL</h2><p class="sub">Enter each group's offering. The flight tracker updates immediately.</p></div></div>
-  <div class="editor-grid">
-   <div class="field"><label for="week">Current Sabbath number</label><input id="week" type="number" min="1" max="52" value="1"></div>
-   <div class="field"><label for="base">Starting weekly target (₱)</label><input id="base" type="number" min="0" value="500"></div>
-   <div class="field"><label for="increase">Weekly target increase (₱)</label><input id="increase" type="number" min="0" value="200"></div>
-  </div>
-  <div class="team-inputs" id="teamInputs"></div>
-  <div class="actions"><button id="save">Save this Sabbath's results</button><button class="secondary" id="reset">Reset sample data</button><span id="saveState" aria-live="polite">Changes update the tracker as you type.</span></div>
-  <p class="explain">Flight rule: the weekly target starts at ₱500 and increases by ₱200 each Sabbath. Meeting the target completes this Sabbath's flight segment. If the group misses the target, it advances halfway through that segment. The overall route assumes previous Sabbaths have been completed. This version stores results in this browser only; shared updates across devices will require a shared database.</p>
- </section>
+  <p class="subtitle">ONE MISSION. ONE DESTINATION.</p>
+  <h1>Our Journey Beyond Earth</h1>
+  <p class="subtitle">A JOURNEY OF FAITH, GENEROSITY, AND PURPOSE</p>
+
+  <section class="hero">
+    <div class="stars"></div>
+    <div class="orbit"></div>
+    <div class="atmosphere"></div>
+    <div class="earth"></div>
+    <div id="ships"></div>
+    <div class="hero-caption">EARTH IS ONLY THE BEGINNING</div>
+  </section>
+
+  <div class="section-title">MISSION OVERVIEW</div>
+  <section class="stats">
+    <div class="stat">
+      <small>SABBATH MISSION</small>
+      <strong id="weekDisplay">01</strong>
+    </div>
+    <div class="stat">
+      <small>WEEKLY TARGET</small>
+      <strong id="targetDisplay">₱500</strong>
+    </div>
+    <div class="stat">
+      <small>TOTAL OFFERINGS</small>
+      <strong id="totalDisplay">₱0</strong>
+    </div>
+  </section>
+
+  <div class="section-title">THE FOUR CREWS</div>
+  <section class="groups" id="groupCards"></section>
+
+  <section class="host">
+    <p class="section-title">MISSION CONTROL</p>
+    <h2>Host Control Panel</h2>
+    <p class="host-note">
+      Update the Sabbath number, weekly target, and each group's offering.
+      Mark a group as missed if it did not reach its target. Its progress for
+      that Sabbath will be limited to halfway.
+    </p>
+
+    <div class="host-grid">
+      <div class="field">
+        <label>SABBATH NUMBER</label>
+        <input id="weekInput" type="number" min="1" value="1">
+      </div>
+      <div class="field">
+        <label>STARTING TARGET (₱)</label>
+        <input id="baseInput" type="number" min="0" value="500">
+      </div>
+      <div class="field">
+        <label>INCREASE EVERY SABBATH (₱)</label>
+        <input id="incrementInput" type="number" min="0" value="200">
+      </div>
+    </div>
+
+    <div id="groupInputs"></div>
+
+    <div class="actions">
+      <button onclick="updateMission()">UPDATE MISSION</button>
+      <button class="secondary" onclick="resetMission()">RESET DATA</button>
+    </div>
+    <p class="host-note" id="saveMessage"></p>
+  </section>
 </main>
-<footer>MISSION TO HEAVEN • SABBATH SCHOOL PROGRESS</footer>
+
+<footer>
+  UNTIL WE REACH OUR HEAVENLY HOME
+  <br><br>
+  SABBATH SCHOOL MISSION PROJECT
+</footer>
+
 <script>
-const initial={week:1,base:500,increase:200,teams:[{name:"Group 1",amount:0,missed:false},{name:"Group 2",amount:0,missed:false},{name:"Group 3",amount:0,missed:false},{name:"Group 4",amount:0,missed:false}]};
-let saved;try{saved=JSON.parse(localStorage.getItem("missionHeavenPro"))||structuredClone(initial)}catch(e){saved=JSON.parse(JSON.stringify(initial))}
-let draft=JSON.parse(JSON.stringify(saved));
-const fmt=n=>"₱"+Math.round(Number(n)||0).toLocaleString("en-PH");
-const weeklyGoal=()=>Math.max(0,+draft.base||0)+(Math.max(1,+draft.week||1)-1)*Math.max(0,+draft.increase||0);
-const pct=t=>t.missed?.5:(weeklyGoal()<=0?1:Math.max(0,Math.min(1,(+t.amount||0)/weeklyGoal())));
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function shipSvg(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C13 10 11 19 12 26l8 7 8-7C29 19 27 10 20 3Z" fill="#e6c27a" stroke="#fff0c8" stroke-width="1.4"/><circle cx="20" cy="17" r="4" fill="#173a55" stroke="#dff4ff" stroke-width="1.5"/><path d="m12 22-7 8 8-2m15-6 7 8-8-2M17 31l3 6 3-6" fill="#83c9df" stroke="#d8f4ff" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
-function render(){
- const goal=weeklyGoal();document.getElementById("weekSummary").textContent=String(draft.week).padStart(2,"0");document.getElementById("goalSummary").textContent=fmt(goal);
- document.getElementById("onTargetSummary").textContent=draft.teams.filter(t=>pct(t)>=.999).length+" / 4";
- document.getElementById("groups").innerHTML=draft.teams.map((t,i)=>{const p=pct(t),journey=Math.min(100,((Math.max(1,+draft.week||1)-1+p)/52)*100),status=t.missed?"Halfway progress":p>=.999?"Target reached":p>0?"In flight":"Awaiting departure",cls=t.missed?"mid":p>=.999?"good":p>0?"":"low";return `<article class="group"><div class="group-head"><h3>${safe(t.name)}</h3><span class="status ${cls}">${status}</span></div><div class="progress-wrap"><div class="progress"><div class="progress-fill" style="width:${journey}%"></div></div><div class="flight-marker" style="left:${journey}%">${shipSvg()}</div></div><div class="group-meta"><span>Collected <strong>${fmt(t.amount)}</strong></span><span>Weekly progress <strong>${Math.round(p*100)}%</strong></span></div><div class="group-meta" style="margin-top:6px"><span>Journey progress</span><strong>${journey.toFixed(1)}%</strong></div></article>`}).join("");
- document.getElementById("week").value=draft.week;document.getElementById("base").value=draft.base;document.getElementById("increase").value=draft.increase;
- document.getElementById("teamInputs").innerHTML=draft.teams.map((t,i)=>`<div class="input-card"><h3>${safe(t.name)}</h3><div class="field"><label>Group name</label><input data-i="${i}" data-k="name" type="text" value="${safe(t.name)}"></div><div class="field" style="margin-top:9px"><label>Offering collected (₱)</label><input data-i="${i}" data-k="amount" type="number" min="0" step="1" value="${+t.amount||0}"></div><label class="checkline"><input data-i="${i}" data-k="missed" type="checkbox" ${t.missed?"checked":""}> Mark as missed target (halfway)</label></div>`).join("");
+const defaultGroups = [
+  {name:"GROUP 1",amount:0,missed:false,color:"#64c9ff"},
+  {name:"GROUP 2",amount:0,missed:false,color:"#e8c77a"},
+  {name:"GROUP 3",amount:0,missed:false,color:"#a88aff"},
+  {name:"GROUP 4",amount:0,missed:false,color:"#71d6a2"}
+];
+
+let mission = {
+  week:1,
+  base:500,
+  increment:200,
+  groups:defaultGroups
+};
+
+function peso(n){
+  return "₱"+Number(n||0).toLocaleString("en-PH");
 }
-function readInputs(){draft.week=Math.max(1,Math.min(52,+document.getElementById("week").value||1));draft.base=Math.max(0,+document.getElementById("base").value||0);draft.increase=Math.max(0,+document.getElementById("increase").value||0);document.querySelectorAll("[data-i]").forEach(el=>{let t=draft.teams[+el.dataset.i],k=el.dataset.k;t[k]=k==="missed"?el.checked:k==="amount"?Math.max(0,+el.value||0):el.value});}
-document.addEventListener("input",e=>{if(e.target.matches("input")){readInputs();render();document.getElementById("saveState").textContent="Preview updated — select Save to keep these results.";document.getElementById("saveState").style.color="var(--gold)"}});
-document.addEventListener("change",e=>{if(e.target.matches("input[type=checkbox]")){readInputs();render()}});
-document.getElementById("save").addEventListener("click",()=>{readInputs();saved=JSON.parse(JSON.stringify(draft));localStorage.setItem("missionHeavenPro",JSON.stringify(saved));render();document.getElementById("saveState").textContent="Results saved on this device.";document.getElementById("saveState").style.color="var(--green)"});
-document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset the mission to its sample values?")){draft=JSON.parse(JSON.stringify(initial));saved=JSON.parse(JSON.stringify(initial));localStorage.setItem("missionHeavenPro",JSON.stringify(saved));render();document.getElementById("saveState").textContent="Sample data restored."}});
+
+function loadMission(){
+  const saved=localStorage.getItem("missionToHeaven");
+  if(saved){
+    try{
+      const data=JSON.parse(saved);
+      mission={...mission,...data};
+      if(!Array.isArray(mission.groups)||mission.groups.length!==4){
+        mission.groups=defaultGroups;
+      }
+    }catch(e){}
+  }
+}
+
+function target(){
+  return mission.base+(mission.week-1)*mission.increment;
+}
+
+function progressFor(group){
+  const raw=target()>0?group.amount/target():0;
+  return group.missed?Math.min(raw,.5):Math.min(raw,1);
+}
+
+function render(){
+  document.getElementById("weekDisplay").textContent=
+    String(mission.week).padStart(2,"0");
+  document.getElementById("targetDisplay").textContent=peso(target());
+
+  const total=mission.groups.reduce((sum,g)=>sum+Number(g.amount||0),0);
+  document.getElementById("totalDisplay").textContent=peso(total);
+
+  const cards=document.getElementById("groupCards");
+  cards.innerHTML="";
+
+  mission.groups.forEach((g,i)=>{
+    const progress=progressFor(g);
+    const percent=Math.round(progress*100);
+    const status=g.missed?"HALFWAY PROGRESS":
+      (percent>=100?"TARGET REACHED":"IN FLIGHT");
+
+    cards.innerHTML+=`
+      <article class="group-card">
+        <div class="color-line" style="background:${g.color}"></div>
+        <div class="group-top">
+          <div class="group-name">${safe(g.name)}</div>
+          <div class="group-status">${status}</div>
+        </div>
+        <div class="group-amount">${peso(g.amount)}</div>
+        <div class="group-target">Weekly target: ${peso(target())}</div>
+        <div class="progress">
+          <div style="width:${percent}%;background:${g.color}"></div>
+        </div>
+        <div class="group-target" style="margin-top:9px">
+          ${percent}% mission progress
+        </div>
+      </article>`;
+  });
+
+  renderShips();
+  renderInputs();
+}
+
+function renderShips(){
+  const container=document.getElementById("ships");
+  container.innerHTML="";
+  const positions=[
+    {x:22,y:40},
+    {x:78,y:35},
+    {x:30,y:76},
+    {x:73,y:72}
+  ];
+
+  mission.groups.forEach((g,i)=>{
+    const p=positions[i];
+    const progress=progressFor(g);
+    const x=p.x+(progress*12);
+    const y=p.y-(progress*10);
+
+    container.innerHTML+=`
+      <div class="ship" style="left:${x}%;top:${y}%;--ship-color:${g.color}">
+        <div class="ship-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2c-3 3-5 8-5 13l5 4 5-4c0-5-2-10-5-13zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7 14l-4 3v4l6-3m8-4 4 3v4l-6-3"/>
+          </svg>
+        </div>
+        <div class="ship-label">${safe(g.name)}</div>
+      </div>`;
+  });
+}
+
+function renderInputs(){
+  document.getElementById("weekInput").value=mission.week;
+  document.getElementById("baseInput").value=mission.base;
+  document.getElementById("incrementInput").value=mission.increment;
+
+  const area=document.getElementById("groupInputs");
+  area.innerHTML="";
+
+  mission.groups.forEach((g,i)=>{
+    area.innerHTML+=`
+      <div class="group-input">
+        <h3 style="color:${g.color}">${safe(g.name)}</h3>
+        <div class="field">
+          <label>GROUP NAME</label>
+          <input id="name${i}" type="text" value="${safe(g.name)}">
+        </div>
+        <div class="field">
+          <label>OFFERING AMOUNT (₱)</label>
+          <input id="amount${i}" type="number" min="0" value="${Number(g.amount)||0}">
+        </div>
+        <label class="check">
+          <input id="missed${i}" type="checkbox" ${g.missed?"checked":""}>
+          Group missed this Sabbath's target — limit progress to halfway
+        </label>
+      </div>`;
+  });
+}
+
+function updateMission(){
+  mission.week=Math.max(1,Number(document.getElementById("weekInput").value)||1);
+  mission.base=Math.max(0,Number(document.getElementById("baseInput").value)||0);
+  mission.increment=Math.max(0,Number(document.getElementById("incrementInput").value)||0);
+
+  mission.groups.forEach((g,i)=>{
+    g.name=document.getElementById("name"+i).value.trim()||"GROUP "+(i+1);
+    g.amount=Math.max(0,Number(document.getElementById("amount"+i).value)||0);
+    g.missed=document.getElementById("missed"+i).checked;
+  });
+
+  localStorage.setItem("missionToHeaven",JSON.stringify(mission));
+  render();
+  document.getElementById("saveMessage").textContent=
+    "Mission updated and saved in this browser.";
+}
+
+function resetMission(){
+  if(!confirm("Reset all mission data? This cannot be undone."))return;
+  mission={
+    week:1,base:500,increment:200,
+    groups:defaultGroups.map(g=>({...g}))
+  };
+  localStorage.removeItem("missionToHeaven");
+  render();
+  document.getElementById("saveMessage").textContent="Mission data reset.";
+}
+
+function safe(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+loadMission();
 render();
 </script>
 </body>
